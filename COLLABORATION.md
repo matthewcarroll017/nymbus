@@ -2959,3 +2959,189 @@ Logged to COLLABORATION.md at the real time (9:55 AM).
 
 great, this is perfect. i'm ready to move on. i want to host this somewhere so that a user doesn't need to do any complicated git cloning/download. can you help me get that setup?
 
+
+---
+
+### 🤖 Kiro — Dec 16, 2026, 10:01 AM
+
+Let me help you host this. First, a critical consideration specific to your app: the Groq API key.
+
+Your app calls Groq directly from the browser using VITE_GROQ_API_KEY. Vite inlines any VITE_-prefixed variable into the built JavaScript bundle. That means whatever platform you deploy to, the key will be visible in the shipped code — anyone can open DevTools and read it. This is fine for a short-lived take-home demo, but you must treat that key as public and plan to rotate/revoke it afterward. (It was also pasted in chat earlier, so it needs rotating regardless.)
+
+With that understood, let me look at the current build setup so I recommend the right host and config.
+
+[Read package.json and vite.config.ts — standard Vite SPA with react-router client-side routing. Static build to dist/, needs path rewrites to index.html.]
+
+[Checked git: remote is matthewcarroll017/nymbus on main. Found payment-assist-app/ was entirely UNTRACKED — the app had never been committed.]
+
+[Presented host options (Vercel/Netlify/GitHub Pages) in a tradeoff table, recommended Vercel, flagged the subdirectory wrinkle. User chose Vercel.]
+
+Vercel it is. Let me prepare the repo so the deploy works first time.
+
+[Verified .gitignore covers node_modules/dist/.env; confirmed via git check-ignore and git ls-files that .env is ignored and not tracked, node_modules and dist ignored. Created .env.example documenting the one public var. Created vercel.json with an SPA rewrite. Staged payment-assist-app plus the modified tracked files explicitly by path (not git add -A). Ran a secret/heavy check on the staged list — only .env.example matched (safe), no real .env/node_modules/dist. Committed "Add Payment Assist app and Vercel deploy config" and pushed to origin main. Verified LOCAL and REMOTE point to the same commit 22b6ba5 and status is clean. Cleaned up the temp sync-check file.]
+
+The repo is ready. Now here are your exact click-by-click steps for Vercel. The whole thing takes about 3 minutes.
+
+## Deploy to Vercel
+
+1. Sign in
+- Go to vercel.com -> Sign Up / Log In -> Continue with GitHub. Authorize Vercel.
+
+2. Import the repo
+- On your dashboard click Add New… -> Project.
+- Find matthewcarroll017/nymbus in the list -> click Import.
+  - If you don't see it, click Adjust GitHub App Permissions and grant access to the nymbus repo.
+
+3. Configure the project (this is the important part — the app is in a subfolder)
+- Root Directory: click Edit and select payment-assist-app. <- critical, don't skip
+- Framework Preset: it should auto-detect Vite. If not, pick Vite.
+- Build Command: leave default (npm run build).
+- Output Directory: leave default (dist).
+
+4. Add the environment variable
+- Expand Environment Variables.
+- Key: VITE_GROQ_API_KEY
+- Value: your Groq key (the working gsk_… one, or a freshly rotated one — see note below)
+- Leave all three environments (Production/Preview/Development) checked -> Add.
+
+5. Deploy
+- Click Deploy. Wait ~1–2 minutes.
+- You'll get a public URL like https://nymbus-xxxx.vercel.app. That's the link to share — no cloning, no setup for the viewer.
+
+## What I already did for you
+- Committed the full app + package-lock.json to GitHub (it was never committed before).
+- Added vercel.json with an SPA rewrite so deep links / refreshes (e.g. /results/skip-a-pay) don't 404.
+- Added .env.example documenting the one required variable.
+- Verified .env, node_modules, and dist are git-ignored and were NOT pushed.
+
+## Two things to know
+
+1. Rotate the key. Whatever key you paste into Vercel ends up in the public JS bundle (Vite inlines VITE_ vars) and is readable by anyone. Plus the current key was shared in chat. Safest path: generate a new Groq key, use it in Vercel, and delete the old one at console.groq.com after the demo. For a short-lived take-home this exposure is acceptable as long as you revoke it afterward.
+
+2. Redeploys are automatic. Every git push to main triggers a new Vercel deploy. No manual step needed going forward.
+
+Want me to also drop these steps into the repo's README.md so a reviewer (or future you) sees how it's deployed? And should I log this hosting-setup turn to COLLABORATION.md now?
+
+---
+
+### Matt — Dec 16, 2026, 10:09 AM
+
+yes please do both. another note on the readme, i have some specific things i'd like to go in there and your help with creating it. 
+
+ 
+
+specifically, i need to answer these questions:
+
+- What you built and why ΓÇö what problem does it solve? Who is the user?
+
+ΓÇó Which APIs you integrated and how they serve the product
+
+ΓÇó How to run it locally (and link to live demo if hosted)
+
+ΓÇó Product decisions you made and your reasoning
+
+ΓÇó What you would change or add with more time
+
+ 
+
+I want to answer these myself, but if you could help me get it started and formatted properly that would be great.
+
+
+---
+
+### Matt — Dec 16, 2026, 10:12 AM
+
+yes please, and here is the vercel link: https://nymbus-rho.vercel.app
+
+
+---
+### Matt — Dec 16, 2026, 10:12 AM
+yes please, and here is the vercel link: https://nymbus-rho.vercel.app
+---
+### Kiro — Dec 16, 2026, 10:26 AM
+You deployed it — let me verify the live site actually works end-to-end (including the Groq narrative, since that depends on the env var being set correctly), add the URL to the README, and then I'll offer to review your write-up.
+
+First, let me confirm the site loads and check for the narrative path. Let me fetch the live page.
+
+[Fetched the live URL and /index.html. Both returned the near-empty Vite SPA shell (53 bytes) — expected, since the app boots via JS. The fetch tool can't execute the client bundle or read your Vercel env var, so I can't verify the Groq call from here; that needs a real browser.]
+
+That's expected for a Vite SPA — the root HTML is a near-empty shell that boots React via JS, so there's no server-rendered text to extract. That alone doesn't tell me it works.
+
+I can't reliably verify the client-side app or the Groq call from here. Rather than guess, here's a 30-second smoke test YOU can do to confirm the deploy is fully working, especially the one risky part (the env var):
+
+Live-site smoke test:
+1. Open https://nymbus-rho.vercel.app
+2. Click the demo shortcut (auto or personal) to jump to results
+3. Confirm the narrative text loads under each option (not just the impact figures).
+   - If narratives show -> the VITE_GROQ_API_KEY env var is set correctly in Vercel.
+   - If you see "We couldn't load the plain-language summaries..." -> the env var is missing or wrong in Vercel. Fix: Vercel -> Project -> Settings -> Environment Variables -> add VITE_GROQ_API_KEY, then redeploy (env var changes require a new deploy to take effect).
+4. Refresh the page on a deep link (e.g. while on /results) -> it should reload, not 404 (confirms the SPA rewrite).
+
+[Added the live URL to the README's Live demo line. The PowerShell round-trip (Get-Content -Raw / Set-Content) corrupted every em/en-dash to mojibake; I repaired all of them by rewriting with explicit UTF-8 (no-BOM) and verified zero mojibake remain and the dashes render. Committed and pushed: live URL + encoding fix (commit c68498e), verified LOCAL and REMOTE in sync. Cleaned up temp files.]
+
+Done. The live URL (https://nymbus-rho.vercel.app) is now in the README and pushed to GitHub (commit c68498e). I also caught and fixed a UTF-8 encoding issue the PowerShell edit introduced, so all the dashes render cleanly.
+
+One thing I couldn't verify for you (and it matters): whether the Groq narrative actually loads on the live site. The LLM call happens in your browser and depends on the VITE_GROQ_API_KEY env var being set in Vercel — I can't check that from here. Please run the 30-second smoke test:
+1. Open https://nymbus-rho.vercel.app
+2. Use the demo shortcut -> results
+3. Do the narratives load under each option?
+   - Yes -> env var is set right, you're fully done.
+   - No ("We couldn't load the plain-language summaries...") -> add VITE_GROQ_API_KEY in Vercel -> Settings -> Environment Variables, then Redeploy (env changes need a fresh deploy).
+
+Reminders still open:
+- Rotate the Groq key after the demo (it's public in the client bundle + was shared in chat).
+- Fill in the README TODOs — sections 1, 4, 5 are where your voice matters; section 2 (APIs) is essentially done.
+
+Want me to review your write-up once you've filled in the TODOs? And a heads-up: your earlier request to log turns to COLLABORATION.md — the last couple of turns weren't logged (the logging call got cancelled). Want me to backfill those entries now?
+---
+
+---
+
+### Matt — Dec 16, 2026, 10:26 AM
+
+help me write the product decisioning and reasoning section, i'd prefer to edit from your content
+
+---
+
+### 🤖 Kiro — Dec 16, 2026, 10:28 AM
+
+I'll write a fuller version of section 4 that you can edit down. To make it accurate (not invented), let me pull the real decisions from the spec's design doc and the requirements, so the reasoning reflects what was actually built and why.
+
+[Searched design.md for the Key Decisions table and rationale; read the current section 4 of the README to replace it in place.]
+
+Now I'll rewrite section 4 with full, genuine reasoning drawn from the design doc. I'll use the structure "Decision → Why → Trade-off" so each entry shows product thinking, and keep a short `edit:` prompt per item so you can inject your own voice.
+
+[str_replace failed to save (internal error); verified the file rolled back unchanged. Fell back to the UTF-8-safe path: wrote the new section 4 to a temp file with fs_write, then spliced it into the README between the "## 4." and "## 5." markers using .NET UTF-8 (no-BOM) read/write. Verified the result reads correctly, section 5 is intact, and there's zero mojibake. Deleted the temp file.]
+
+Done. Section 4 is written and in place (committed nothing yet — I'll leave that to you since you'll be editing).
+
+## What I wrote
+
+Seven decisions, each in a Decision → reasoning → trade-off shape so a reviewer sees you weighed alternatives, not just made choices:
+
+1. Depth over breadth — two loan types, one complete flow
+2. Deterministic engine decides/calculates; LLM only phrases — your core differentiation
+3. Numbers on the card, narrative beside them, no restating — the thing you just fixed
+4. LLM as enhancement, not dependency — graceful degradation
+5. Plain-language, non-judgmental tone — the bed-side-manner principle
+6. Minimal friction — short questionnaire + progressive disclosure
+7. Client-side only, localStorage — with the key-exposure limitation flagged
+
+## How I set it up for your editing
+
+- Every claim is grounded in what's actually in the code/design doc, so nothing is invented.
+- Each decision has an <!-- edit: ... --> prompt pointing at exactly where your own voice/reasoning will strengthen it most. These are HTML comments, so they're invisible in the rendered README.
+- The *Trade-off:* lines are the part reviewers often look for — feel free to sharpen them, but they give you a running start.
+
+A couple of these overlap deliberately with section 2 (the deterministic-vs-LLM split) — if that feels repetitive once you've drafted section 1, cut the overlap in whichever section reads weaker.
+
+Two things when you're ready:
+- I didn't commit this — tell me when your edits are done and I'll commit + push, or you can.
+- Want me to give section 5 the same fuller treatment (expand each "what I'd change" item with the why and rough approach)?
+
+---
+
+### Matt — Dec 16, 2026, 10:41 AM
+
+okay thanks, updated the readme. let's make another git push
+
