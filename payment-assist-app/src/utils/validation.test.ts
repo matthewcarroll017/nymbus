@@ -26,10 +26,11 @@ describe('validateBalance', () => {
 });
 
 describe('validateAnnualRate', () => {
-  it.each([0, 1.5])('rejects %s', (v) => {
+  it.each([-0.01, 1.5])('rejects %s', (v) => {
     expect(validateAnnualRate(v)).toBe(VALIDATION_MESSAGES.annualRate);
   });
-  it.each([0.001, 0.069, 1.0])('accepts %s', (v) => {
+  // 0% is a real promotional rate; the calculator handles a zero rate (straight-line).
+  it.each([0, 0.001, 0.069, 1.0])('accepts %s', (v) => {
     expect(validateAnnualRate(v)).toBeNull();
   });
 });

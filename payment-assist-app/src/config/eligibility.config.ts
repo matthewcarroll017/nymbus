@@ -9,6 +9,9 @@ export const DEFAULT_CONFIG: EligibilityConfig = {
   skipAPay: {
     minLoanAgeMonths: 6,
     maxUsageLast12Months: 2,
+    // Skip-a-Pay pushes one payment to the end of the loan. With only one payment
+    // left there's nothing meaningful to postpone, so require at least 2 remaining.
+    minRemainingPayments: 2,
     defaultFeeDollars: 25,
   },
   deferral: {

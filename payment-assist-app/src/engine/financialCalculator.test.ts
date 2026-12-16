@@ -54,14 +54,31 @@ describe('calcDeferral', () => {
 });
 
 describe('calcCashOutRefi', () => {
-  it('computes equity, LTV, and an estimated payment', () => {
-    const r = calcCashOutRefi({ ...baseLoan, balance: 8000, vehicleValue: 12000 });
+  it('caps accessible equity at the configured max LTV (not full equity)', () => {
+    // vehicle 12000, balance 8000. Full equity would be 4000, but at 80% LTV the
+    // most that can be borrowed is 9600, so cash out is 9600 - 8000 = 1600.
+    const r = calcCashOutRefi({ ...baseLoan, balance: 8000, vehicleValue: 12000 }, DEFAULT_CONFIG);
     expect(r.type).toBe('cash-out-refi');
-    expect(r.availableEquity).toBe(4000);
+    expect(r.availableEquity).toBe(1600);
     expect(r.ltv).toBeCloseTo(0.6667, 4);
     expect(Number.isFinite(r.estimatedNewPayment)).toBe(true);
     expect(r.estimatedNewPayment).toBeGreaterThan(0);
     expect(r.isEstimate).toBe(true);
+  });
+
+  it('floors available equity at 0 when the balance already exceeds the LTV ceiling', () => {
+    // vehicle 10000, balance 8500. Ceiling 0.8*10000 = 8000 < balance, so no cash out.
+    const r = calcCashOutRefi({ ...baseLoan, balance: 8500, vehicleValue: 10000 }, DEFAULT_CONFIG);
+    expect(r.availableEquity).toBe(0);
+  });
+
+  it('returns a safe zero-equity estimate when vehicleValue is missing', () => {
+    const noVehicle = { ...baseLoan, vehicleValue: undefined };
+    const r = calcCashOutRefi(noVehicle, DEFAULT_CONFIG);
+    expect(r.availableEquity).toBe(0);
+    expect(r.ltv).toBe(0);
+    expect(Number.isFinite(r.estimatedNewPayment)).toBe(true);
+    expect(Number.isNaN(r.estimatedNewPayment)).toBe(false);
   });
 });
 
@@ -115,14 +132,14 @@ describe('calculator guards against degenerate inputs', () => {
 
   it('calcCashOutRefi returns a finite positive payment when the rate is 0', () => {
     const zeroRate: LoanContext = { ...baseLoan, annualRate: 0 };
-    const r = calcCashOutRefi(zeroRate);
+    const r = calcCashOutRefi(zeroRate, DEFAULT_CONFIG);
     expect(Number.isFinite(r.estimatedNewPayment)).toBe(true);
     expect(r.estimatedNewPayment).toBeGreaterThan(0);
   });
 
   it('never returns NaN or Infinity for normal inputs', () => {
     const refi = calcRefinanceEstimate(baseLoan);
-    const cashOut = calcCashOutRefi(baseLoan);
+    const cashOut = calcCashOutRefi(baseLoan, DEFAULT_CONFIG);
     for (const v of [refi.estimatedNewPayment, cashOut.estimatedNewPayment]) {
       expect(Number.isNaN(v)).toBe(false);
       expect(Number.isFinite(v)).toBe(true);

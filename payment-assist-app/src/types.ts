@@ -77,6 +77,7 @@ export interface EligibilityConfig {
   skipAPay: {
     minLoanAgeMonths: number;
     maxUsageLast12Months: number;
+    minRemainingPayments: number;
     defaultFeeDollars: number;
   };
   deferral: {

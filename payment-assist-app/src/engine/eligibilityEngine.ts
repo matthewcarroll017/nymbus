@@ -49,7 +49,8 @@ export function evaluateEligibility(
   const skipEligible =
     !pastDue &&
     situation.skipPayUsedCount < config.skipAPay.maxUsageLast12Months &&
-    loanAge >= config.skipAPay.minLoanAgeMonths;
+    loanAge >= config.skipAPay.minLoanAgeMonths &&
+    loan.remainingPayments >= config.skipAPay.minRemainingPayments;
 
   const deferralEligible =
     !pastDue &&
@@ -91,7 +92,7 @@ export function evaluateEligibility(
       case 'refinance':
         return calcRefinanceEstimate(loan);
       case 'cash-out-refi':
-        return calcCashOutRefi(loan);
+        return calcCashOutRefi(loan, config);
       case 'hardship':
         return hardshipImpact();
     }

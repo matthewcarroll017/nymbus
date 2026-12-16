@@ -46,6 +46,13 @@ describe('localStorage persistence', () => {
     expect(loadRequests()).toEqual([]);
   });
 
+  it('filters out malformed entries from a corrupted/old-schema payload', () => {
+    const good = makeRequest('good');
+    const bad = { id: 'bad', selectedOption: 'skip-a-pay' }; // missing required fields
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([good, bad, null, 'nope', 42]));
+    expect(loadRequests()).toEqual([good]);
+  });
+
   it('does not throw when setItem throws QuotaExceededError', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('Quota exceeded', 'QuotaExceededError');

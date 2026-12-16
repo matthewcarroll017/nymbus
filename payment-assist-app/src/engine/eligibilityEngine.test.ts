@@ -39,6 +39,16 @@ describe('eligibility boundaries', () => {
     expect(byType(run({ originalTermMonths: 60, remainingPayments: 4 }, s), 'deferral')).toBeUndefined();
   });
 
+  it('skip-a-pay remaining payments floor: 2 eligible, 1 ineligible', () => {
+    // originalTermMonths 60 keeps loanAge >= 6 so only remainingPayments is under test.
+    expect(
+      byType(run({ originalTermMonths: 60, remainingPayments: 2 }), 'skip-a-pay'),
+    ).toBeDefined();
+    expect(
+      byType(run({ originalTermMonths: 60, remainingPayments: 1 }), 'skip-a-pay'),
+    ).toBeUndefined();
+  });
+
   it('cash-out refi LTV: 0.7999 eligible, 0.80 ineligible', () => {
     const auto = { loanType: 'auto' as const, vehicleValue: 10000 };
     expect(byType(run({ ...auto, balance: 7999 }), 'cash-out-refi')).toBeDefined();

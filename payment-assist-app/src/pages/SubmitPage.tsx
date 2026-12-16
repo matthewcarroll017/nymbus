@@ -38,8 +38,13 @@ export function validateSubmitForm(
           : 'Please enter your contact details.';
   } else if (contactMethod === 'email' && !EMAIL_PATTERN.test(details)) {
     errors.contactDetails = 'That email address doesn\u2019t look quite right. Please check it and try again.';
-  } else if (contactMethod === 'phone' && details.replace(/\D/g, '').length < 10) {
-    errors.contactDetails = 'Please enter a phone number with at least 10 digits.';
+  } else if (contactMethod === 'phone') {
+    const digits = details.replace(/\D/g, '').length;
+    // 10 digits (US) up to 15 (E.164 international max). An upper bound rejects
+    // pasted junk; anything outside this range isn't a usable phone number.
+    if (digits < 10 || digits > 15) {
+      errors.contactDetails = 'Please enter a valid phone number (10 to 15 digits).';
+    }
   }
   return errors;
 }

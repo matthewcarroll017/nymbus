@@ -2,7 +2,7 @@ import type { LoanContext } from '../types';
 
 export const VALIDATION_LIMITS = {
   balance: { min: 1, max: 10_000_000 },
-  annualRate: { min: 0.001, max: 1.0 },
+  annualRate: { min: 0, max: 1.0 }, // 0% promo loans are valid; calculator handles zero-rate
   monthlyPayment: { min: 1, max: 100_000 },
   remainingPayments: { min: 1, max: 600 },
   originalTermMonths: { min: 1, max: 600 },
@@ -11,7 +11,7 @@ export const VALIDATION_LIMITS = {
 
 export const VALIDATION_MESSAGES = {
   balance: 'Please enter a valid loan balance greater than $0',
-  annualRate: 'Please enter a valid interest rate between 0.1% and 100%',
+  annualRate: 'Please enter a valid interest rate between 0% and 100%',
   monthlyPayment: 'Please enter a valid monthly payment amount',
   remainingPayments: 'Please enter a number of remaining payments between 1 and 600',
   originalTermMonths: 'Please enter a valid loan term',

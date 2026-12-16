@@ -1,6 +1,6 @@
 # Payment Assist
 
-> Nymbus take-home assignment — a small fintech tool, "I can't make my payment," that helps a borrower figure out what options they have for an upcoming missed payment.
+> Nymbus take-home assignment — a small fintech tool, "Payment Assist," that helps a borrower decide what to do and take action when they expect they might miss a payment on their loan.
 
 **Live demo:** https://nymbus-rho.vercel.app
 

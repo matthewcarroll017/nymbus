@@ -70,10 +70,30 @@ export function calcRefinanceEstimate(loan: LoanContext): Impact<'refinance'> {
   };
 }
 
-export function calcCashOutRefi(loan: LoanContext): Impact<'cash-out-refi'> {
-  const vehicleValue = loan.vehicleValue!;
-  const availableEquity = vehicleValue - loan.balance;
+export function calcCashOutRefi(
+  loan: LoanContext,
+  config: EligibilityConfig,
+): Impact<'cash-out-refi'> {
+  // Guard: this should only be called for an eligible auto loan (which always has
+  // a vehicle value), but never trust that upstream. A missing/invalid value
+  // yields a safe zero-equity estimate rather than NaN figures.
+  const vehicleValue = loan.vehicleValue;
+  if (vehicleValue === undefined || !Number.isFinite(vehicleValue) || vehicleValue <= 0) {
+    return {
+      type: 'cash-out-refi',
+      estimatedNewPayment: amortizedPayment(loan.balance, loan.annualRate, loan.remainingPayments + 12),
+      availableEquity: 0,
+      ltv: 0,
+      isEstimate: true,
+    };
+  }
+
   const ltv = loan.balance / vehicleValue;
+  // Cash out only up to the lender's max LTV, not the full equity. A borrower can
+  // borrow at most (maxLtv * vehicleValue); the cash they receive is that ceiling
+  // minus what they still owe, floored at 0.
+  const maxLoanAmount = vehicleValue * config.cashOutRefi.maxLtvRatio;
+  const availableEquity = Math.max(0, maxLoanAmount - loan.balance);
   const newLoanAmount = loan.balance + availableEquity;
   const newTermMonths = loan.remainingPayments + 12;
   return {
