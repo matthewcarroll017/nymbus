@@ -1,6 +1,6 @@
 # Payment Assist
 
-> Nymbus take-home assignment — a small fintech tool, "Payment Assist," that helps a borrower decide what to do and take action when they expect they might miss a payment on their loan.
+> Nymbus take-home assignment. PAYMENT ASSIST — a small fintech tool made with Kora AI. Helps borrowers decide what to do and take action when they expect they might miss a payment on their loan.
 
 **Live demo:** https://nymbus-rho.vercel.app
 
