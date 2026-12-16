@@ -215,3 +215,24 @@ Git still isn't on the PATH in Kiro's shell session. This is a known Windows beh
 
 As for the `'$input' is not recognized` error — that's the prompt-logging hook being run through CMD instead of PowerShell. I'll fix that at the same time once you're back.
 
+
+---
+
+### Matt — Dec 15, 2026, 7:19 PM
+
+it was a credential prompt -- should be authorized now.
+
+---
+
+### 🤖 Kiro — Dec 15, 2026, 7:20 PM
+
+`origin/main` exists on GitHub — the push went through. You can verify at https://github.com/matthewcarroll017/nymbus.
+
+Here's where things stand:
+
+- **Repo connected** — `main` branch is live on GitHub
+- **Initial commit pushed** — includes `COLLABORATION.md` and both `.kiro/hooks` files
+- **Hook error fixed** — the prompt-logging hook now explicitly invokes `powershell.exe`, so the `'$input' is not recognized` error should be gone (the clean exit code 0 on your last message confirms it's already working)
+
+From here, any new files you create in the project can be committed and pushed whenever you're ready. Want to set up a `.gitignore` for anything, or move on to the actual project work?
+
