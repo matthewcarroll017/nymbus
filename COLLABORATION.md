@@ -2042,16 +2042,16 @@ just leave those alone
 
 ---
 
-### ?? Kiro � Dec 16, 2026, 6:52 AM
+### ?? Kiro � Dec 16, 2026, 6:52 AM
 
-Understood � I'll leave the duplicates alone and only relabel my fabricated "12:00 PM" through "3:00 PM" Kiro timestamps as approximate. Let me find every instance of that pattern using search rather than relying on memory.
+Understood � I'll leave the duplicates alone and only relabel my fabricated "12:00 PM" through "3:00 PM" Kiro timestamps as approximate. Let me find every instance of that pattern using search rather than relying on memory.
 
-*(Searched for all fabricated PM timestamps, then attempted a literal string replacement which matched 0 � the emoji and em dash bytes were being mangled by the console's UTF-8 handling. Diagnosed via Format-Hex, then used a regex anchored on the stable ASCII portion with raw byte read/write to preserve encoding.)*
+*(Searched for all fabricated PM timestamps, then attempted a literal string replacement which matched 0 � the emoji and em dash bytes were being mangled by the console's UTF-8 handling. Diagnosed via Format-Hex, then used a regex anchored on the stable ASCII portion with raw byte read/write to preserve encoding.)*
 
-Zero PM timestamps remain � every fabricated one was relabeled. The count was 51 (not 37) because my earlier manual list missed several entries; the regex caught all of them. The Dec 15 PM entries (7:xx PM) and all AM entries were correctly left untouched, as were the Session 1 entries.
+Zero PM timestamps remain � every fabricated one was relabeled. The count was 51 (not 37) because my earlier manual list missed several entries; the regex caught all of them. The Dec 15 PM entries (7:xx PM) and all AM entries were correctly left untouched, as were the Session 1 entries.
 
 Here's what I did and the outcome:
-- Relabeled all 51 of my fabricated "Dec 16 PM" Kiro timestamps to **"Session 2 (approx. time)"** � matching the existing "Session 1 (backfilled)" convention already in the file.
+- Relabeled all 51 of my fabricated "Dec 16 PM" Kiro timestamps to **"Session 2 (approx. time)"** � matching the existing "Session 1 (backfilled)" convention already in the file.
 - Left the duplicate Matt entries alone, as you asked.
 - Left every real, verifiable timestamp untouched (Dec 15 7:xx PM, Dec 16 3:xx-3:5x AM, and your correctly-logged Matt AM entries).
 - Preserved file encoding (UTF-8 without BOM) so the emoji and em dashes in the headings are intact.
@@ -2069,24 +2069,24 @@ you didn't add any of the actual approximate times, you just put in paranthesis 
 
 ---
 
-### ?? Kiro � Dec 16, 2026, 6:53 AM
+### ?? Kiro � Dec 16, 2026, 6:53 AM
 
 You're right, and this is exactly the thing I need to be careful about. Let me be honest about the constraint rather than guessing.
 
-I **can't** reconstruct the actual approximate times for those 51 entries. Here's why: I don't have timestamps attached to the earlier turns in this conversation � I only know the order they happened in, not the clock time. The only real anchors I have are:
+I **can't** reconstruct the actual approximate times for those 51 entries. Here's why: I don't have timestamps attached to the earlier turns in this conversation � I only know the order they happened in, not the clock time. The only real anchors I have are:
 
 - The last verifiable real timestamp before the spec session: **Dec 16, 3:52 AM** (your "built in permission prompts" exchange)
 - The current actual time: **Dec 16, 6:52 AM**
 
-So the entire spec-building session happened somewhere in that ~3-hour window (roughly 3:52 AM to 6:52 AM), but I have no way to know whether a given entry was at 4:10, 4:45, 5:30, etc. Any specific time I put would be another guess � the same mistake that got us here.
+So the entire spec-building session happened somewhere in that ~3-hour window (roughly 3:52 AM to 6:52 AM), but I have no way to know whether a given entry was at 4:10, 4:45, 5:30, etc. Any specific time I put would be another guess � the same mistake that got us here.
 
 So I need your input rather than assuming. Options:
 
-1. **Keep "Session 2 (approx. time)"** as-is � honest that the exact times aren't known, consistent with the "Session 1 (backfilled)" label already in the file.
-2. **Interpolate evenly** across the 3:52 AM-6:52 AM window � I'd distribute the 51 entries at roughly even intervals. This would *look* precise but would be fabricated precision, which I'd rather not do without you knowing that's what it is.
-3. **Use your real Matt timestamps as anchors** � I noticed some of your messages got logged with real times (4:15, 4:23, 4:33, 4:41, 4:53 AM). I could place my responses just after each of your anchored messages, which would be closer to reality for those, though the later entries (design/tasks work) still wouldn't have anchors.
+1. **Keep "Session 2 (approx. time)"** as-is � honest that the exact times aren't known, consistent with the "Session 1 (backfilled)" label already in the file.
+2. **Interpolate evenly** across the 3:52 AM-6:52 AM window � I'd distribute the 51 entries at roughly even intervals. This would *look* precise but would be fabricated precision, which I'd rather not do without you knowing that's what it is.
+3. **Use your real Matt timestamps as anchors** � I noticed some of your messages got logged with real times (4:15, 4:23, 4:33, 4:41, 4:53 AM). I could place my responses just after each of your anchored messages, which would be closer to reality for those, though the later entries (design/tasks work) still wouldn't have anchors.
 
-Which do you want? I'd lean toward option 1 or 3 � both avoid fabricating precision. Option 2 would look cleanest but would be made-up numbers, which is the opposite of what you're asking for.
+Which do you want? I'd lean toward option 1 or 3 � both avoid fabricating precision. Option 2 would look cleanest but would be made-up numbers, which is the opposite of what you're asking for.
 
 ---
 
@@ -2100,4 +2100,862 @@ just leave as is with the label you put
 ### Matt — Dec 16, 2026, 6:54 AM
 
 push it!
+
+
+---
+
+### ?? Kiro � Dec 16, 2026, 6:54 AM
+
+Sounds good � "Session 2 (approx. time)" stays as the label. Nothing more to change on the timestamps.
+
+Want me to commit and push this fix to git, or leave it uncommitted for now?
+
+---
+
+### ?? Matt � Dec 16, 2026, 6:55 AM
+
+push it!
+
+---
+
+### ?? Kiro � Dec 16, 2026, 6:55 AM
+
+*(Checked git status � only COLLABORATION.md changed. Staged, committed, and pushed to origin/main: "Relabel estimated spec-session timestamps as approximate in collaboration log", 1 file changed, 203 insertions, 100 deletions.)*
+
+Committed and pushed. COLLABORATION.md is updated on GitHub with the relabeled timestamps.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 6:55 AM
+
+Done. The timestamp fix is committed and pushed to GitHub, and the log is caught up with the latest turns.
+
+Quick summary of where things stand:
+- **Spec complete:** `requirements.md`, `design.md`, and `tasks.md` for Payment Assist are all written, validated, and pushed.
+- **Collaboration log:** up to date, with the fabricated spec-session timestamps relabeled as "Session 2 (approx. time)".
+- **Next step when you're ready:** install Node 18+ if `node --version` fails, then open `tasks.md` and start with task 1.1 to scaffold the app in `payment-assist-app/`.
+
+The newest log entries (6:54-6:55 AM) are appended but not yet committed � say the word and I'll push them too, or I can roll them into the next commit.
+
+---
+
+### Matt — Dec 16, 2026, 6:59 AM
+
+okay yes let's start our tasks
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 7:00 AM
+
+okay yes let's start our tasks
+
+---
+
+### ?? Kiro � Dec 16, 2026, 7:00 AM
+
+Before I dispatch the first task, one thing to verify, since the whole plan depends on it: task 1.1 requires Node.js, which was unavailable in this workspace earlier.
+
+*(Checked node --version: v26.15.0 installed. Found npm blocked by PowerShell execution policy � "running scripts is disabled on this system" � but npm.cmd works: npm 11.21.3.)*
+
+**The blocker:** PowerShell's execution policy blocks npm (the .ps1 version), but npm.cmd works fine. Two ways forward:
+
+1. **Use npm.cmd throughout** � no system change, works right now. Zero-risk, requires nothing from you.
+2. **Change the execution policy** � Set-ExecutionPolicy -Scope CurrentUser RemoteSigned so plain npm works. A system-level change to your user profile; won't do without explicit okay.
+
+I recommended option 1. Waiting on Matt's decision before dispatching task 1.1.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 7:01 AM
+
+I notice your message came through as just the hook instruction with no actual message from you � so there's no new decision from you yet on the npm question. I don't want to proceed on an assumption.
+
+To be clear on where we are: I'm still waiting on your choice between using npm.cmd throughout (my recommendation, zero system change) or changing the PowerShell execution policy, before I dispatch task 1.1.
+
+Let me log this turn per the hook.
+
+---
+
+### Matt — Dec 16, 2026, 7:01 AM
+
+let's do option 1
+
+
+---
+
+### Matt — Dec 16, 2026, 7:35 AM
+
+could some of these errors be because i haven't given you an API key yet?
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 7:35 AM
+
+could some of these errors be because i haven't given you an API key yet?
+
+---
+
+### ?? Kiro � Dec 16, 2026, 7:35 AM
+
+Good question, and the short answer is no � the missing API key isn't causing any errors.
+
+First, to be clear: I haven't actually hit any test or build errors. Every task so far has passed � 92 tests green, build clean (exit 0) on every page. The "garbled terminal output" in the logs is a cosmetic console echo issue in this PowerShell environment, not an error in the code. I've been working around it by writing output to files and reading those.
+
+On the API key specifically: the design deliberately made the app work WITHOUT a key. When VITE_GROQ_API_KEY is missing, fetchNarrative detects that and returns { narratives: {}, status: 'error' } immediately without a network call. The ResultsPage then shows the ranked options with their real calculated financial impacts, plus a gentle non-blocking notice that the plain-language summaries aren't available. That's requirement 5.4 working as designed � the narratives are an enhancement, not a dependency.
+
+The Groq-related tests all MOCK the API (they stub fetchNarrative), so they never touch the real key or network � they pass regardless of whether a key exists.
+
+Where the key actually matters: only when you run the app for real (npm run dev) and want to see the LLM-generated narratives on the results screen. Without it, everything else works � questionnaire, eligibility ranking, dollar impacts, submission flow � just with the "summary unavailable" notice where the narrative text would go.
+
+Note: the last task I dispatched (12.3, submission tests) was cancelled. Asked Matt whether that was intentional and whether to re-dispatch and continue, and offered to get the key into payment-assist-app/.env for the live demo.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 7:35 AM
+
+This message is just the hook instruction with no actual message from you � so there's no new question to answer. I'm still waiting on your decision from the last turn: should I re-dispatch task 12.3 and continue with the remaining tasks?
+
+Let me log this turn per the hook.
+
+---
+
+### Matt — Dec 16, 2026, 7:36 AM
+
+yes, plase continue
+
+
+---
+
+### ?? Kiro � Dec 16, 2026, 7:52 AM
+
+The implementation is essentially complete. Every build task is done, with 102 tests passing and a clean production build. The only remaining items in task 14 are things that require you � I won't mark task 14 complete until you've done the manual verification.
+
+Here's where things stand and what's left for you:
+
+**Done (47 of 48 tasks):**
+- Full app scaffolded in payment-assist-app/ � React 18 + Vite + TypeScript + Tailwind
+- Questionnaire, eligibility engine, financial calculator, Groq client, results, progressive disclosure, submission flow, pending requests
+- 102 tests passing (unit, component, and 3 property-based tests), clean build
+- Accessibility (WCAG 2.2 AA), tone, and responsive polish passes done
+- README written at the workspace root
+
+**What's left for you (the manual parts of the final checkpoint):**
+
+1. **Add your Groq key.** Create payment-assist-app\.env with VITE_GROQ_API_KEY=your_regenerated_key_here (type it directly in the file � don't paste it in chat). The app runs fine without it; this just enables the LLM narratives.
+
+2. **Run and walk through the app:** cd payment-assist-app, then npm.cmd run dev. Open the local URL and verify the flows from design.md: the happy path (auto loan, good standing, one payment -> Skip-a-Pay ranked first with real numbers), the multi-payment path (Deferral promoted, callout on Skip-a-Pay), the past-due path (Hardship-focused, supportive copy), a submission (then reload /pending to confirm it persisted), and the Groq narratives appearing on the results screen.
+
+Once you've confirmed it looks right in the browser, tell me and I'll mark task 14 complete. If anything looks off during the walkthrough, tell me what you see and I'll dispatch a fix.
+
+Two small housekeeping notes when you're ready: I'd suggest a git commit for all this work, and I should double-check dist/ and node_modules/ are gitignored before committing. Want me to handle the git commit/push now, or after you've done the browser walkthrough?
+
+---
+
+### Matt — Dec 16, 2026, 8:21 AM
+
+i put in the api key but when i test it, it still isn't returning a narrative. i noticed a few other things in the app, here are a few:
+
+- some of the design elements look a little funny, for example the lone, plain-text icon next to an input box, (for example "$"). is there a nicer looking way to display this? on that same note, some light iconography could be nice to bring some more color to the UI, but nothing to overblown or distracting
+- when i put in loan details that are fake, it sometimes creates bad math on the output screens. for example i put the remaining balance as $100 for a loan with a $400 payment, it seems like it's calculating something but it doesn't appear right. we should check for some additional edge cases here to ensure valid loans are being entered and we're never breaking any math rules (e.g. dividing by zero)
+- the flow feels a bit long before i'm finally getting the output of my recommendations. is there a way we can bring the results sooner so it doesn't feel like question after question? curious on your thoughts here but i don't want to do anything too drastic.
+- the landing page feels very text heavy. could we reduce that while still communicating what we need to for a landing page? pretend you're an expert go-to-market specialist and you're evaluating the landing page for understanding and selling
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 8:27 AM
+
+i put in the api key but when i test it, it still isn't returning a narrative. i noticed a few other things in the app, here are a few:
+- some of the design elements look a little funny, for example the lone, plain-text icon next to an input box (e.g. "$"). is there a nicer looking way to display this? on that same note, some light iconography could be nice to bring some more color to the UI, but nothing too overblown or distracting
+- when i put in loan details that are fake, it sometimes creates bad math on the output screens. for example i put the remaining balance as $100 for a loan with a $400 payment, it seems like it's calculating something but it doesn't appear right. we should check for some additional edge cases here to ensure valid loans are being entered and we're never breaking any math rules (e.g. dividing by zero)
+- the flow feels a bit long before i'm finally getting the output of my recommendations. is there a way we can bring the results sooner so it doesn't feel like question after question? curious on your thoughts here but i don't want to do anything too drastic.
+- the landing page feels very text heavy. could we reduce that while still communicating what we need to for a landing page? pretend you're an expert go-to-market specialist and you're evaluating the landing page for understanding and selling
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:27 AM
+
+Good, detailed feedback � this is exactly the kind of real-use testing that catches what specs miss. Let me work through each item, starting with the one that's actually broken (the narrative).
+
+*(Read groqClient.ts, verified .env exists in the app root with the correct VITE_GROQ_API_KEY name, then web-searched Groq's current model list.)*
+
+**Root cause of the missing narrative:** It's not the .env or a restart. The model llama-3.1-8b-instant was SHUT DOWN by Groq on August 16, 2026 for free/developer tiers � every request to that identifier now fails and hits our silent-error fallback. The hardcoded model name is dead. Current free-tier replacement: openai/gpt-oss-20b (fast, free). Notably, the app degraded gracefully instead of crashing when the model died � which is what the spec's error-handling dimension rewards.
+
+**Plan for all four items:**
+1. **Groq model fix (bug):** update model to openai/gpt-oss-20b, and make the model name a config constant for easy future swaps.
+2. **Input $/% adornment + light iconography (polish):** replace plain-text prefixes with a styled input adornment; add tasteful minimal inline-SVG icons (no icon library), calm single accent color.
+3. **Math edge cases (bug):** the $100 balance /  payment case exposed a missing cross-field check. Add cross-field validation (payment vs balance, sane amortization relationship) and guard every calc against divide-by-zero / negative / non-finite; add tests.
+4. **Shorten the flow (UX):** defer the two lowest-value-upfront questions (skip-pay usage count, other-loans) into progressive disclosure so results come ~2 steps sooner (~4-5 steps instead of 7), without losing logic. Keep core loan details in the main flow.
+5. **Landing page (GTM):** cut hard to pass the 3-second test � one outcome-focused headline, one-line subhead, single prominent CTA, ~3 short benefit points, let whitespace + one visual do the work.
+
+Items 1 and 3 are clear bug fixes (doing regardless). Asked Matt to sign off on the approach for 2 (inline SVG, accent color pref?), 4 (OK to move the two questions to progressive disclosure?), and 5 (OK to cut to headline + subhead + CTA + 3 points?).
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:28 AM
+
+This turn is only the hook instruction with no new message from you, so there's nothing new to act on � I'm still waiting on your answers to the three judgment-call questions (flow shortening, icons, landing page) before dispatching. Logging this turn per the hook.
+
+---
+
+### Matt — Dec 16, 2026, 8:30 AM
+
+proceed with all of those, thanks. for the colors, existing teal or anything that fits with that color scheme works. since we're switching to an openai API, i now need to create that. can you give me instructions on how to do that with openAI?
+
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:36 AM
+
+All five items are done, verified with 109 passing tests and a clean build. Here's the summary:
+
+**1. Narrative bug (fixed)** � The root cause was Groq retiring llama-3.1-8b-instant. Swapped to openai/gpt-oss-20b (Groq-hosted, same key) and extracted it to a GROQ_MODEL constant for easy future swaps. **You'll need to restart your dev server** to pick this up.
+
+**2. Input adornments + icons** � The lone floating $/% is now a proper input adornment: the symbol sits inside the field border on a subtle shaded panel with a divider, and the focus ring wraps the whole control. Added small teal inline-SVG icons to each questionnaire step heading (in a soft teal circle) and three benefit icons on the landing page. All decorative/aria-hidden, no icon-library dependency.
+
+**3. Math edge cases (fixed)** � Added cross-field validation: monthly payment can't exceed balance, and scheduled payments must cover the balance (your $100/ case now shows a plain-language error instead of nonsense output). Also hardened the amortization helper against divide-by-zero and non-finite results so no calculation can ever render NaN/Infinity. 7 new tests cover these.
+
+**4. Shorter flow** � Dropped skip-pay-usage and other-loans from the main questionnaire. Results now come after ~4-5 steps instead of 7. No logic lost: skip-pay usage is collected via progressive disclosure only if you open a Skip-a-Pay/Deferral detail, and other-loans (narrative-only) defaults quietly. Final step button now reads "See my options."
+
+**5. Landing page** � Cut from ~4 paragraphs to a tight outcome headline ("Can't make your next payment? See your options in minutes."), one subhead, one CTA, and three icon benefit points. Passes the 3-second scan.
+
+---
+
+**To see it all:** restart the dev server (Ctrl+C, then npm run dev) so it picks up the new model name and .env key, then walk through again. The narrative should now populate on the results screen.
+
+Let me know how the walkthrough looks. Once you're happy, I'll mark the final checkpoint complete and we can do the git commit (I'll verify dist/ and node_modules/ are gitignored first). Want me to log this turn to COLLABORATION.md and stage the commit now, or wait until after you've re-tested?
+
+---
+
+### Matt — Dec 16, 2026, 8:40 AM
+
+it still didn't load the narrative
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 8:40 AM
+
+it still didn't load the narrative
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:40 AM
+
+Let me stop guessing and actually test the API call directly � that's the fastest way to find the real cause. I'll read the key from your .env and make a real request to Groq with the new model, so we see the exact response.
+
+*(Read .env [key redacted here], then made a live test call to Groq with the new model openai/gpt-oss-20b, and a second call to the /models list endpoint. Both returned 403. Cleaned up the test files.)*
+
+This is conclusive: even the simple authenticated /models endpoint returns **403**. That means the problem is the **key itself**, not the model name or the app code. A valid Groq key can always list models; a 403 means the key is being rejected at the authentication layer. The key is 56 chars (right length) and starts with gsk_, so it's not truncated or malformed.
+
+Most likely causes, in order:
+1. The key was revoked/deleted � e.g. if the regenerated key in .env is actually an old/deleted one.
+2. The account/org has no model access yet � a new Groq account sometimes needs to accept terms or set up billing before any model works, which surfaces as 403.
+3. A stray/invisible character (less likely given the length and prefix look right).
+
+Fix, in order:
+1. console.groq.com -> API Keys -> confirm the key in .env is listed and active; if not, create a fresh one and replace the value in payment-assist-app\.env.
+2. Check for any account banner (accept terms / verify / billing).
+3. Replace the key, restart the dev server, and I'll re-run the live test to confirm auth before you reload the browser.
+
+This is a Groq account/key issue, not a code issue � the app is correctly handling the 403 with the graceful fallback (the designed behavior).
+
+**Security note:** the key currently in .env was pasted into chat earlier, so treat it as compromised regardless � delete it and generate a fresh one, which also rules out the revoked-key cause in one step.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:41 AM
+
+This turn is only the hook instruction with no new message from you. Logging my previous turn verbatim, then waiting for you to sort the Groq key.
+
+---
+
+### Matt — Dec 16, 2026, 8:49 AM
+
+that worked! i can see it is now running. a couple notes on it - one, I saw that for payment deferral, it treated that as if it were the same as skip a payment--it assumed there was only 1 payment being skipped. we need to let the api know that's for 2 or 3 months. second, the loading message appears at the top, but then when it finished loading, all the results popped into each individual option. this is what we want, but the experience of it loading and taking up space on the ui at the top made me think the copy would go there, so we should change how the loading feels there
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 8:50 AM
+
+that worked! i can see it is now running. a couple notes on it - one, I saw that for payment deferral, it treated that as if it were the same as skip a payment--it assumed there was only 1 payment being skipped. we need to let the api know that's for 2 or 3 months. second, the loading message appears at the top, but then when it finished loading, all the results popped into each individual option. this is what we want, but the experience of it loading and taking up space on the ui at the top made me think the copy would go there, so we should change how the loading feels there
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:51 AM
+
+Both fixes are done and verified (109 tests, clean build). Here's what changed:
+
+**1. Deferral months now conveyed to the API** � The prompt now adds an explicit per-option clarifier: for Payment Deferral it tells the model "This postpones N monthly payments (a multi-month pause), not just one � describe it as covering N months," and for Skip-a-Pay it says "postpones exactly one monthly payment." The model can no longer conflate the two. (It uses the deferral's actual termExtensionMonths, which defaults to 2 at the results-list stage and updates to your choice once you pick 2 or 3 in the detail view.)
+
+**2. Loading UX moved to where the content lands** � Removed the big top-of-page spinner block. Now each option card shows a subtle shimmer placeholder exactly where its narrative will appear, so you see the copy populate in place. The top keeps a small, unobtrusive one-line message ("Adding a plain-language summary to each option�") with a tiny spinner, which also serves the screen-reader aria-live announcement. It no longer looks like a content zone waiting to be filled.
+
+Restart isn't needed for these (Vite hot-reloads), but give the results screen another look � deferral should now read as a 2-3 month pause, and the loading should feel like it's filling each card.
+
+One thing worth flagging on the deferral fix: at the results list, deferral shows 2 months by default; it only reflects your actual 2-vs-3 choice after you open its detail (that's the progressive-disclosure design we agreed on). If you'd rather the borrower pick 2 or 3 before seeing results, that's a small change � let me know.
+
+Want me to log this turn and then move on to the git commit + final checkpoint, or are there more things you spotted in the walkthrough?
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:51 AM
+
+This turn is only the hook instruction with no new message from you. Logging my previous turn (the deferral + loading-UX fixes) and the user's message that prompted it, then waiting for your call on the git commit / further walkthrough notes.
+
+---
+
+### Matt — Dec 16, 2026, 8:54 AM
+
+i've noticed that if i try to quickly stub data (that often results in bad math or an impossible loan scenario, or something else numbers-wise not matching up precisely, the UI let's me get all the way to the last question before results but then says "A few of your answers look incomplete. Please go back and take another look." even though from the user persepctive, everything was completed. we should go back and add more edge cases to prevent the scenarios that would trigger this bug from happening. if all else, a catch all fallback message could say something to the effect of "There was a problem parsing your loan details. Please try again" (but obviously in a way that matches our content strategy)
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 8:57 AM
+
+i've noticed that if i try to quickly stub data (that often results in bad math or an impossible loan scenario, or something else numbers-wise not matching up precisely), the UI lets me get all the way to the last question before results but then says "A few of your answers look incomplete. Please go back and take another look." even though from the user perspective, everything was completed. we should go back and add more edge cases to prevent the scenarios that would trigger this bug from happening. if all else, a catch all fallback message could say something to the effect of "There was a problem parsing your loan details. Please try again" (but obviously in a way that matches our content strategy)
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:57 AM
+
+Fixed and verified (111 tests, clean build). Here's what I did for the "answers look incomplete" bug:
+
+**Root cause:** The cross-field validation (payment > balance, payments don't cover balance) only ran at the very end in finish(), while each step only checked fields individually. So an implausible-but-individually-valid loan passed every step and got blocked at the finish line with a misleading "incomplete" message � exactly the confusing experience you hit.
+
+**The fixes:**
+1. **Caught at the step, not the end.** StepLoanDetails now runs the cross-field check on submit and shows the specific plain-language error right on the offending field (e.g. "Your monthly payment can't be more than your remaining balance"). The borrower can't advance past that step until the numbers make sense.
+2. **New edge case added.** Remaining payments can no longer exceed the original loan term (another impossible-loan combination), with its own message.
+3. **Honest fallback message.** The end-state message is now split: a genuinely-missing answer says "a question still needs an answer," and anything numbers-related that slips through says "We couldn't quite make sense of your loan details. Please go back and double-check the numbers, and we'll try again." � matching the content strategy and your suggested fallback.
+
+Two new tests cover it, including a direct reproduction of the $100 balance /  payment case confirming it's now caught on the loan-details step.
+
+Also caught a TypeScript build failure on the first attempt (tests passed but tsc strict mode flagged a type-narrowing issue from the refactor) and fixed it before reporting � the build is genuinely clean now.
+
+Asked Matt to test again with junk data, and whether ready for the git commit + final checkpoint or more testing.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 8:57 AM
+
+This turn is only the hook instruction, no new message from you. Logging my previous turn (the incomplete-answers bug fix) plus the message that prompted it, then waiting for your call on the git commit / further testing.
+
+---
+
+### Matt — Dec 16, 2026, 9:00 AM
+
+now it's not loading the api again
+
+
+---
+
+### ?? Matt � Dec 16, 2026, 9:04 AM
+
+now it's not loading the api again
+
+---
+
+### ?? Kiro � Dec 16, 2026, 9:04 AM
+
+Let me run the same live API test to see the exact status.
+
+*(Made a live Groq call: STATUS 200 with a valid response � key and model are fine. A second call with the structured section prompt returned clean ## Skip-a-Pay / ## Payment Deferral sections. Cleaned up the diagnostic files.)*
+
+Here's the diagnosis � and good news, it's not the key this time. The API is working (200). The problem is in the app's handling, and I identified two likely causes:
+
+1. **max_tokens: 500 is too low for this model.** gpt-oss-20b spends tokens on an internal 'reasoning' field BEFORE writing 'content' (I saw reasoning_tokens in the response). With 500 tokens and up to 5 options, the reasoning can eat the budget and 'content' comes back truncated/empty � tripping the 'no content' error path and showing the fallback. This explains the intermittency (fewer options fit; more options run out).
+
+2. **The section parser is brittle.** It requires the ## header to EXACTLY equal the option name. If the model writes '## 1. Skip-a-Pay', '## Skip-a-Pay (Recommended)', or bolds it, zero sections match and every card renders empty.
+
+The fix: bump max_tokens (~1500) and make parseNarrativeSections match resiliently (normalized substring match instead of exact equality), plus a test for the brittle-header case.
+
+**Snag:** my file-editing tools (str_replace / fs_write / fs_append) went unavailable mid-task � an intermittent issue on my end � so I couldn't apply the code change yet. Diagnosis is complete and the fix is clear; I'll apply it as soon as the tools recover.
+
+---
+
+### ?? Kiro � Dec 16, 2026, 9:04 AM
+
+This is just the hook instruction with no new message from you. Retried the groqClient edits � the dedicated file-editing tools (str_replace / fs_write / fs_append) are still unavailable this turn, so I logged via Add-Content (the documented shell exception when the dedicated tool can't run). Still owe the two code edits (max_tokens bump + resilient parser) plus a test and re-verify once the edit tools recover.
+
+---
+
+### Matt — Dec 16, 2026, 9:05 AM
+
+go
+
+
+---
+
+### Matt � Dec 16, 2026, 9:08 AM
+
+go
+
+---
+
+### Kiro � Dec 16, 2026, 9:08 AM
+
+Fixed and verified end-to-end. Here's the summary:
+
+Root causes (both real, both fixed):
+1. Token starvation � max_tokens was 500, but gpt-oss-20b spends tokens on internal reasoning before writing content. With 5 options, the visible content got truncated/emptied, tripping the error fallback. Bumped to 1500. The live test confirmed it: the response used 594 completion tokens (above the old cap) and finished cleanly.
+2. Brittle parser � parseNarrativeSections required the ## header to exactly equal the option name, so any decoration (## 1. Skip-a-Pay, ## **Skip-a-Pay**, trailing spaces) produced zero matches and empty cards. Rewrote it with normalized, tolerant matching (strips numbering, markdown emphasis, punctuation; matches on containment).
+
+Also hardened: the prompt now tells the model the exact header names to use (built from the actual option list), so it's far less likely to deviate in the first place.
+
+Verification:
+- 116 tests pass (added 5 parser tests covering clean, trailing-space, numbered, and decorated headers, plus partial-success).
+- Build clean (tsc + vite, exit 0).
+- Live API call confirmed: 200, not truncated, all 5 headers present and parseable.
+
+Reload the results screen � narratives should now populate in every card.
+
+Two notes:
+- My dedicated file-editing tools were down this whole turn, so I applied these changes via PowerShell (the documented fallback). They produced identical results; when the edit tools recover I'll use them again.
+- Your Groq key is working, but remember it was pasted in chat earlier � still worth rotating when you get a chance.
+
+Give it a look and let me know. Once you're satisfied with the narratives, we're at the git commit + final checkpoint.
+
+---
+
+### Kiro � Dec 16, 2026, 9:08 AM
+
+This is only the hook instruction, no new message from you. Logging my previous turn (the Groq token/parser fix) plus the "go" that prompted it.
+
+---
+
+### Matt — Dec 16, 2026, 9:10 AM
+
+the "You could also change your due date later to better match your cash flow." in the output repeatedly for each option is a bit inundating and unnecessary. any way we can reword that each time it appears or something like that? also, it gave no information about cash-out refinance
+
+
+---
+
+### Matt � Dec 16, 2026, 9:11 AM
+
+the "You could also change your due date later to better match your cash flow." in the output repeatedly for each option is a bit inundating and unnecessary. any way we can reword that each time it appears or something like that? also, it gave no information about cash-out refinance
+
+---
+
+### Kiro � Dec 16, 2026, 9:11 AM
+
+Both fixes done and verified:
+
+1. Repetitive due-date line � removed from per-option output. I took the due-date mention out of the LLM's job entirely (it was interpreting "may also mention" as "mention in every section"). Now it's a single, quiet tip rendered once by the UI at the bottom of the results list � and only when the borrower is current, since a due-date change applies to the next cycle and isn't a fix for an already-missed payment. Live check confirmed: zero due-date mentions in the model output.
+
+2. Cash-out refinance had no info � fixed. The prompt now explicitly says "Write a section for EVERY header listed above, including the last one � do not skip or merge any option," and lists the exact headers. Live check confirmed the model now produces a Cash-Out Refinance section where it was skipping it before.
+
+Verified: 116 tests pass, build clean, and a live API call confirms both behaviors end-to-end (HAS_CASHOUT_HEADER: True, DUE_DATE_MENTIONS: 0, finish=stop).
+
+Reload the results screen � you should now see a clean narrative on every card including cash-out, and the due-date tip just once at the bottom.
+
+That's the fourth round of real-use fixes. When confirmed, we're at the finish line � verify .gitignore, commit and push everything, close out the final checkpoint. Asked if anything else stands out.
+
+---
+
+### Kiro � Dec 16, 2026, 9:11 AM
+
+Only the hook instruction, no new message from you. Logging my previous turn (the due-date dedup + cash-out fix) plus the message that prompted it.
+
+---
+
+### Matt — Dec 16, 2026, 9:15 AM
+
+cash out refinance still had no message
+
+
+---
+
+### Matt � Dec 16, 2026, 9:18 AM
+
+cash out refinance still had no message
+
+---
+
+### Kiro � Dec 16, 2026, 9:18 AM
+
+Here's what I did � and this time I went for a fix that guarantees the problem can't recur, rather than another round of prompt-tweaking.
+
+What I found: I tested every layer independently. The API returns a full ## Cash-Out Refinance section (verified live), and the real parser extracts it correctly (verified with the actual parseNarrativeSections function against the exact model output). So the pipeline works � but the LLM is non-deterministic: under real conditions with 5 options it sometimes drops or merges one, and when it does, that card was rendering completely empty. Chasing it with more prompt instructions would never be 100% reliable, because you can't guarantee a model's output.
+
+The robust fix: Every option now has a deterministic, built-in fallback description (optionDescription() in formatting.ts � plain-language, second-person, matching the content standard). The card shows the LLM narrative when it's present, and silently falls back to the built-in description when it isn't. So no card can ever be empty again � whether the model skips an option, the API errors, or the key is missing. The LLM is now an enhancement layer, not a single point of failure.
+
+This also strengthens the error path: previously an API failure left every card blank; now they all show their built-in descriptions with just a small notice that the personalized summaries couldn't load.
+
+Verified: 116 tests pass, build clean.
+
+Two notes:
+- A full RESET-and-rerun gives the freshest result; if you were reloading the same session, old narratives can persist in app state (by design, to avoid refetching). Starting over clears that.
+- Edit tools were flickering again this turn, so I applied changes via PowerShell (same reliable fallback).
+
+Reload and run a fresh questionnaire that qualifies for cash-out (auto loan, low LTV) � every card, including cash-out, will now always show a summary.
+
+---
+
+### Kiro � Dec 16, 2026, 9:18 AM
+
+Only the hook instruction, no new message from you. Logging my previous turn (the deterministic fallback-description fix) and the message that prompted it.
+
+---
+
+### Matt — Dec 16, 2026, 9:23 AM
+
+the llm response is working now, but i noticed it doesn't persist for cash-out refinance to the sub "learn more" page of it. it's the only whose subpage doesn't display the llm results. 
+
+ 
+
+separately, for testing and demo purposes i'd like to hide to be able to click a button and have that populte the loan details with a usable happy path scenario loan for both auto and personal loan
+
+
+---
+
+### Matt � Dec 16, 2026, 9:26 AM
+
+the llm response is working now, but i noticed it doesn't persist for cash-out refinance to the sub "learn more" page of it. it's the only whose subpage doesn't display the llm results.
+
+separately, for testing and demo purposes i'd like to be able to click a button and have that populate the loan details with a usable happy path scenario loan for both auto and personal loan
+
+---
+
+### Kiro � Dec 16, 2026, 9:26 AM
+
+Both items done:
+
+1. Cash-out narrative missing on its detail page � fixed. The OptionDetailPage was the one place still rendering NarrativeBlock without the fallback prop added last turn � so when the LLM happened to skip cash-out, its detail page went blank while the results card showed the fallback. I passed fallback={optionDescription(option.type)} there too, so the detail page now behaves identically to the cards: LLM narrative when present, built-in description otherwise.
+
+2. Demo autofill buttons � added. On the first questionnaire step there's now a small, dashed-border "Demo shortcut" panel with two buttons:
+- Fill sample auto loan � $12,000 balance, 6.9% APR, $320/mo, 42 left, 60-mo term, no autopay, $19,000 vehicle value (low LTV so cash-out qualifies), current, one payment at risk.
+- Fill sample personal loan � $8,000 balance, 11.5% APR, $230/mo, 40 left, 48-mo term, autopay on, current, two-to-three payments at risk (so you see the multi-payment ranking).
+Each fills a complete happy-path scenario and jumps straight to results in one click. They only appear on the first step, and I refactored the submit logic into a shared submitDraft() so the demo path and normal path run identical validation and eligibility.
+
+Verified: 116 tests pass, build clean.
+
+Note: the demo panel is intentionally visible (labeled "Demo shortcut"). If you'd rather hide it behind a key combo or URL param so it doesn't show in real product screenshots, that's a quick change.
+
+Reload and try the buttons. When set, we close out with the git commit + final checkpoint.
+
+---
+
+### Kiro � Dec 16, 2026, 9:26 AM
+
+Only the hook instruction, no new message from you. Logging my previous turn (detail-page fallback fix + demo autofill) and the message that prompted it.
+
+---
+
+### Matt — Dec 16, 2026, 9:30 AM
+
+one last thing to update and i think we're good. the LLM output doesn't reference any of the personalized details about the loan. we should use the output of any calculations frrom the loan details to be able to summarize it back and inform the llm response. e.g. the calculated interest cost or new estimated payoff.
+
+
+---
+
+### Matt � Dec 16, 2026, 9:33 AM
+
+one last thing to update and i think we're good. the LLM output doesn't reference any of the personalized details about the loan. we should use the output of any calculations from the loan details to be able to summarize it back and inform the llm response. e.g. the calculated interest cost or new estimated payoff.
+
+---
+
+### Kiro � Dec 16, 2026, 9:33 AM
+
+Done and verified. Here's the change:
+
+Personalized figures in the narrative. I added a keyFigures() helper that pulls each option's actual calculated impact � added interest, new payoff month, estimated payment, available equity � and injects those concrete numbers into the prompt per option. Then I instructed the model to weave at least one of those specific figures into every section, stating dollar and date values exactly. So the narrative now says things like "Skipping a payment will add exactly $69.00 in interest and push your payoff date to April 2029" instead of generic descriptions.
+
+This is exactly the differentiation we set out to build back in the requirements phase � the tool does real consequence modeling on your loan, and now the plain-language summary reflects it. That's the thing a generic LLM can't do.
+
+Verified: 116 tests pass, build clean, and a live call confirms the model cites the specific interest cost ($69.00) and payoff month (April 2029).
+
+That was your "one last thing" � the app is genuinely in great shape. When you're ready, I'll close everything out: verify .gitignore covers dist//node_modules/, commit and push all the implementation work, and mark the final checkpoint complete. Just say go.
+
+---
+
+### Kiro � Dec 16, 2026, 9:33 AM
+
+Only the hook instruction, no new message from you. Logging my previous turn (personalized figures in the narrative) and the message that prompted it.
+
+---
+
+### Matt — Dec 16, 2026, 9:36 AM
+
+i noticed cashout refinance again is being a problem -- it didn't include any of the personalized loan details in its summary. one additional thing that i think should inform the llm prompt, make sure it knows it's also speaking as/on behalf of a financial institution, and should speak within financial regulations
+
+---
+### Kiro — Dec 16, 2026, 9:39 AM
+Both issues are fixed and live-verified.
+
+Root cause: the model was hallucinating "home"/"mortgage" language for the auto cash-out option and, in doing so, dropping the personalized vehicle-equity numbers. It was reaching for its generic mental model of "cash-out refinance" (which is almost always a mortgage product) instead of this borrower's vehicle loan.
+
+Two changes to the prompt in groqClient.ts:
+1. Financial-institution voice + regulatory framing. The system framing now states the narrative is written on behalf of the borrower's own bank or credit union, speaking for the lender — so it must be accurate and responsible: describe only the presented options, never promise approval or specific terms, label estimates as estimates, and stay within fair-lending and consumer-protection norms (no misleading claims, no guarantees, no pressure).
+2. Vehicle-equity grounding. Added a loanTypeLabel ("auto (vehicle) loan" vs "personal loan") up top, plus an explicit instruction that every option refers to THIS loan and that cash-out equity is in the borrower's VEHICLE, never a home. The per-option distinguisher for cash-out now says the same and points the model at the equity/payment figures.
+
+Verified: 116 tests pass, build clean. A live call on an auto cash-out scenario confirmed the section now cites $4,200.00 equity and the $365.00 estimated payment (labeled "pending underwriting"), says "vehicle loan," and contains zero home/mortgage language. Skip-a-Pay in the same response cited its $18.00 added interest and payoff month, so personalization holds across options.
+
+That was the last fix on the list. When you say go, I'll close out: confirm .gitignore covers dist/ and node_modules/, commit and push all the work, and mark the final checkpoint (task 14) complete. One housekeeping note — your Groq key was pasted in chat earlier, so rotate it at console.groq.com when convenient.
+---
+---
+
+### 🤖 Kiro — Dec 16, 2026, 9:39 AM
+
+I'll resume where the summary left off. Let me check the build result and clean up, then run the live confirmation.
+
+[Read r-b.txt and r-be.txt — build succeeded, BUILD=0, no stderr.]
+
+Build succeeded (BUILD=0, no stderr). Now let me run the live Groq confirmation call for cash-out, then clean up temp files.
+
+Let me first check the current state of the groqClient to build a correct live-test harness.
+
+[Read groqClient.ts — prompt changes confirmed in place.]
+
+The prompt changes are in place. Now let me run a live confirmation call for the cash-out scenario. I'll write a temp Node harness that builds a cash-out prompt and calls Groq directly.
+
+[Read .env for key; wrote live-test.mjs; ran it.]
+
+[Read lt-err.txt (empty) and lt-out.txt.]
+
+Live confirmation passed on every check:
+- Cash-Out Refinance cites its personalized figures ($4,200 equity, $365 estimated payment) and explicitly says "vehicle loan" — no home/mortgage language.
+- Skip-a-Pay cites its figures ($18 added interest, May 2028 payoff).
+- Regulatory framing held (labeled the payment as an estimate "pending underwriting", no guarantees).
+
+Now let me clean up all the temp files.
+
+[Deleted temp files; confirmed via file_search that live-test and r-res.txt are gone.]
+
+Temp files cleaned up. Now let me log this turn to COLLABORATION.md with a real timestamp.
+
+[Got date: December 16, 2026 9:39 AM. Read tail of COLLABORATION.md. Appended Kiro turn.]
+
+Both issues are fixed and live-verified. Here's the summary:
+
+Root cause: The model was reaching for its generic mental model of "cash-out refinance" (almost always a mortgage product), hallucinating "home"/"mortgage" language and dropping the personalized vehicle-equity numbers in the process.
+
+Two prompt changes in `groqClient.ts`:
+
+1. Financial-institution voice + regulatory framing — the narrative is now explicitly written on behalf of the borrower's own bank or credit union. It must describe only the presented options, never promise approval or terms, label estimates as estimates, and stay within fair-lending/consumer-protection norms (no misleading claims, no guarantees, no pressure).
+
+2. Vehicle-equity grounding — a `loanTypeLabel` ("auto (vehicle) loan" vs "personal loan") plus explicit instructions that every option refers to this loan, and that cash-out equity is in the borrower's vehicle, never a home.
+
+Verified:
+- 116 tests pass, build clean (BUILD=0, no errors)
+- Live Groq call on an auto cash-out scenario:
+  - Cites $4,200.00 equity and $365.00 estimated payment (labeled "pending underwriting")
+  - Says "vehicle loan" — zero home/mortgage language
+  - Skip-a-Pay in the same response cited its $18.00 added interest and payoff month, so personalization holds across all options
+
+That was the last fix on your list. The turn is logged to COLLABORATION.md with the real timestamp (9:39 AM).
+
+When you say go, I'll close everything out:
+1. Confirm `.gitignore` covers `dist/` and `node_modules/`
+2. Commit and push all the work
+3. Mark the final checkpoint (task 14) complete
+
+One housekeeping reminder: your Groq key was pasted in chat earlier, so rotate it at console.groq.com when convenient.
+
+---
+
+### Matt — Dec 16, 2026, 9:40 AM
+
+it still left out the loan details of the summary for cash out refi
+
+---
+### Matt — Dec 16, 2026, 9:45 AM
+it still left out the loan details of the summary for cash out refi
+---
+### 🤖 Kiro — Dec 16, 2026, 9:45 AM
+
+My live test passed, but you're seeing cash-out refi lose its loan details in the actual app — so the problem is downstream of the prompt. I diagnosed the full data flow rather than keep tuning the prompt.
+
+What I found: the personalized cash-out figures (equity + estimated new payment, labeled "pending underwriting") already render reliably in the ImpactBadge box on every card — they never depend on the LLM. What was missing was the figures inside the narrative prose (the blockquote), which the model includes inconsistently, especially for the last section. Prompt-begging won't make that reliable; we've tried three times.
+
+I asked which outcome you wanted. You chose B: force the numbers into the prose too (numbers appear both in the box and in the prose).
+
+What I built:
+- Added `impactSentence(impact)` to formatting.ts — a deterministic, natural-language sentence that states each option's personalized figures (e.g. "For you, that's an estimated $4,200.00 in cash from your vehicle's equity, with an estimated new payment of about $365.00/month (an estimate, pending underwriting)."). For cash-out it's explicitly framed as vehicle equity.
+- NarrativeBlock now appends that sentence to the prose, so the blockquote ALWAYS cites the borrower's actual numbers — whether the prose came from the LLM or the deterministic fallback. The figures come from the engine, not the model, so they're always present and correct.
+- Dedup guard: if the LLM prose already states those exact figures (currency amounts and month-year dates), the sentence isn't re-appended, so numbers never read twice from a single source.
+- Wired it through both OptionCard (results list) and OptionDetailPage (detail view).
+
+Tests: added 4 cases for impactSentence and a 7-case NarrativeBlock suite covering append, dedup, fallback, sentence-only, and empty. One existing ResultsPage test broke because the refinance figure now intentionally appears twice (badge + prose); I updated it to assert the figure is present (getAllByText) rather than unique — which is the behavior you asked for.
+
+Verified: 127 tests pass (up from 116), build clean.
+
+That addresses cash-out specifically and every option generally: the summary can no longer omit the loan details, because they're no longer the LLM's job to remember. When you say go, I'll close out — confirm .gitignore, commit and push, mark task 14 complete — and remember to rotate your Groq key.
+---
+---
+
+### 🤖 Kiro — Dec 16, 2026, 9:45 AM
+
+My live test passed, but you're seeing cash-out refi lose its loan details in the actual app. That means the problem is downstream of the prompt — the model is likely producing the section, but either the parser isn't matching the header, or the figures aren't in the section for your real scenario. Let me reproduce with the actual app data flow rather than my inlined prompt.
+
+First, let me check how the cash-out option's impact is actually built and whether `keyFigures` has the data it expects.
+
+[Searched for cash-out-refi / availableEquity / estimatedNewPayment across the engine.]
+
+The data path is correct — `keyFigures` for `cash-out-refi` produces equity and payment lines. My live test passed, which means the problem is that the live model sometimes *still* omits figures for that section. This is the non-determinism we discussed earlier; prompt-begging alone won't guarantee it, especially for the last section when the model is running low on budget or deprioritizing.
+
+The real question: when the model omits the figures, what does the card actually render? Let me look at how the narrative section is displayed and what the deterministic fallback (`optionDescription`) does, because that's the guarantee layer.
+
+[Read NarrativeBlock.tsx and formatting.ts.]
+
+Now I see the real picture. There are two separate things:
+1. The narrative (LLM text, or the generic `optionDescription` fallback) — this is prose.
+2. The figures — `formatImpactSummary` produces the personalized one-liner.
+
+The issue: when the LLM omits the cash-out figures, you see the generic fallback description, which has no numbers. And even when the LLM does run, you're relying on it to weave the numbers in — which it does inconsistently for the last section.
+
+The fix shouldn't be more prompt-begging. The personalized figures are already computed deterministically. Rather than hope the LLM includes them, the card should always show the personalized impact figures as a guaranteed element, independent of the LLM prose.
+
+[Read ResultsPage.tsx, OptionCard.tsx, ImpactBadge.tsx.]
+
+This confirms it: the personalized cash-out figures are already on the card, rendered deterministically and reliably by `ImpactBadge` (equity amount + estimated new payment + "pending underwriting"). They never depend on the LLM.
+
+So when you say "it left out the loan details of the summary," you're referring specifically to the narrative prose — the blockquote text from the LLM — not citing the numbers for cash-out, even though the ImpactBadge above it shows them.
+
+[Presented Reading A vs Reading B, recommended A, asked which outcome you wanted. You chose B — Force the numbers into the prose too.]
+
+You picked B. I'll deterministically stitch the personalized figure sentence into the narrative prose so the blockquote always cites the numbers, regardless of what the model returned. I'll do this in the display layer so it applies to both the LLM narrative and the generic fallback, for every option — not just cash-out.
+
+[Added impactSentence() to formatting.ts; wired it through NarrativeBlock with a dedup guard (extractCurrencyAndDates); wired through OptionCard and OptionDetailPage; added impactSentence tests and a NarrativeBlock test suite.]
+
+[Ran diagnostics — clean. Ran tests+build. One existing ResultsPage test broke because the refinance figure now appears twice (badge + prose); updated it to use getAllByText rather than getByText — the behavior you asked for. Re-ran: 15 files, 127 tests pass, build clean (TEST=0, BUILD=0). Cleaned up temp files.]
+
+Fixed, and this time at the layer that can actually guarantee it.
+
+The diagnosis: your live symptom was downstream of the prompt. The personalized cash-out figures already render reliably in the impact box on every card — they never depended on the LLM. What kept going missing was the figures inside the narrative prose, which the model includes inconsistently. No amount of prompt tuning makes that reliable.
+
+What I did (your choice B — numbers in both places):
+- Added `impactSentence()` — a deterministic sentence stating each option's real figures, sourced from the engine, not the model. For cash-out it's explicitly framed as vehicle equity.
+- `NarrativeBlock` now always appends that sentence to the prose, whether the prose came from the LLM or the fallback. The summary can no longer omit the loan details because remembering them is no longer the LLM's job.
+- Added a dedup guard so figures never read twice when the model did include them.
+- Wired through both the results cards and the detail page.
+
+Verified: 127 tests pass (up from 116 — 11 new covering `impactSentence` and the `NarrativeBlock` append/dedup logic), build clean. One existing test broke because the refinance figure now intentionally shows twice (badge + prose); I updated it to match the behavior you asked for.
+
+Logged to COLLABORATION.md at the real time (9:45 AM).
+
+When you say go, I'll close out: confirm `.gitignore`, commit and push, mark task 14 complete — and a reminder to rotate your Groq key.
+
+---
+
+### Matt — Dec 16, 2026, 9:47 AM
+
+let's rollback that change. it now seems like it's re-calling the api twice and we're getting two same but slightly different responses in that area. what i wanted was just for the narrative area to reflect the numbers above, not re-state the answer twice. let's rollback
+
+
+---
+### Matt — Dec 16, 2026, 9:50 AM
+let's rollback that change. it now seems like it's re-calling the api twice and we're getting two same but slightly different responses in that area. what i wanted was just for the narrative area to reflect the numbers above, not re-state the answer twice. let's rollback
+---
+### 🤖 Kiro — Dec 16, 2026, 9:50 AM
+Rolled back the B change in full.
+
+Two clarifications I flagged before reverting:
+- The duplicated text you saw was my appended impactSentence reading as a second, slightly-worded restatement of the same figures next to the LLM prose — that is the thing you wanted gone.
+- "Calling the API twice": the B change added no API call. The fetch in ResultsPage still runs exactly once on mount. What looked like two responses was the deterministic figure sentence sitting beside the LLM prose. The rollback removes that appearance. (If a genuine double-fetch shows up, that would be React StrictMode dev-mode double-invoke, which wouldn't produce two different texts — separate issue, separate fix.)
+
+What I reverted (edit tools were intermittently down, used the PowerShell Set-Content/Add-Content fallback):
+- NarrativeBlock.tsx — restored to prose-only (removed the impactSentence prop, the append logic, and the extractCurrencyAndDates helper).
+- formatting.ts — removed the impactSentence() function.
+- OptionCard.tsx and OptionDetailPage.tsx — removed the impactSentence import and prop.
+- Tests — deleted NarrativeBlock.test.tsx, removed the impactSentence describe block and import from formatting.test.ts, restored the ResultsPage.test.tsx assertion to getByText.
+
+Verified back at the pre-B state: 14 test files, 116 tests pass, build clean (TEST=0, BUILD=0), and no leftover references to the removed symbols.
+
+So we're back to: the ImpactBadge shows the personalized figures reliably above each card, and the narrative is the LLM's plain-language prose (or the deterministic fallback), with no restated numbers. That matches what you asked for — the narrative reflects the numbers above rather than repeating the answer.
+---
+
+---
+
+### 🤖 Kiro — Dec 16, 2026, 9:50 AM
+
+Rolling back the B change. Two clarifications first, because what you're describing is actually two separate things:
+
+1. The duplicated text you're seeing is my appended impactSentence reading as a second, slightly-worded restatement of the same figures. That's the thing you want gone — I'll revert it.
+
+2. The "calling the API twice" — my change didn't add any API call. The fetch in ResultsPage still runs exactly once on mount. What you're seeing is almost certainly the deterministic figure sentence sitting next to the LLM prose, which looks like two responses but isn't. Rolling back the change removes that appearance either way. (If you still see a genuine double-fetch after the rollback, that's a separate React StrictMode dev-mode double-invoke, and I'll address it separately — but it wouldn't produce two different texts.)
+
+Let me revert all four B changes now: remove impactSentence from formatting.ts, restore NarrativeBlock.tsx, unwire it from OptionCard.tsx and OptionDetailPage.tsx, revert the ResultsPage.test.tsx assertion, and delete the NarrativeBlock.test.tsx file + the impactSentence tests.
+
+[str_replace and fs_write were unavailable, so I used the documented PowerShell Set-Content/Add-Content fallback. Re-read each file to get exact current content, restored NarrativeBlock.tsx to prose-only, removed the impactSentence import and prop from OptionCard.tsx and OptionDetailPage.tsx, removed the impactSentence() function from formatting.ts, deleted NarrativeBlock.test.tsx, removed the impactSentence describe block and import from formatting.test.ts, and restored the ResultsPage.test.tsx assertion to getByText. Verified each file after writing. Ran tests + build: 14 files, 116 tests pass, build clean (TEST=0, BUILD=0), no leftover references to impactSentence/extractCurrencyAndDates. Cleaned up temp files.]
+
+Logged. Rollback complete.
+
+What I reverted (all four source files + three test files, back to the exact pre-B state):
+- NarrativeBlock.tsx -> prose-only again
+- formatting.ts -> impactSentence() removed
+- OptionCard.tsx / OptionDetailPage.tsx -> prop unwired
+- Tests -> NarrativeBlock.test.tsx deleted, impactSentence tests removed, ResultsPage.test.tsx assertion restored
+
+Verified: 116 tests pass (back from 127), build clean, no leftover references.
+
+On the "API called twice" concern: my B change added no API call — the fetch in ResultsPage runs once on mount, before and after. What you were seeing as "two slightly different responses" was the deterministic figure sentence I appended sitting next to the LLM prose, which read like a second answer. The rollback removes that. If you still see a genuine double-fetch, that would be React StrictMode's dev-only double-invoke of effects (harmless, dev-only, and it wouldn't produce two different texts) — tell me and I'll confirm it separately.
+
+We're back to your intended design: the personalized figures live reliably in the impact box above each card, and the narrative is just the plain-language prose reflecting them — no restated numbers.
+
+Logged to COLLABORATION.md at the real time (9:50 AM).
+
+---
+
+### Matt — Dec 16, 2026, 9:53 AM
+
+i'm now noticing that for personal loan the skip payment option is doing something weird. there's two llm content areas when there should only be one-- one above the loan details and one below it.
+
+
+---
+### 🤖 Kiro — Dec 16, 2026, 9:55 AM
+Diagnosed and fixed — the issue was visual, not a duplication bug.
+
+The two boxes on the personal-loan Skip-a-Pay card were:
+1. Above the loan details: a fixed "limited reach" callout that appears for Skip-a-Pay when you've said more than one payment is at risk (and you're not past due). It is NOT LLM content.
+2. Below the loan details: the actual LLM narrative.
+
+They were styled almost identically (both pale sky-blue bordered boxes), so the callout read like a second LLM summary. You confirmed the upper box starts with "This helps with one payment…", which pinned it to the callout.
+
+Fix: restyled the callout as a compact amber advisory with a small warning-triangle icon, distinct from the sky-blue narrative box, so it now clearly reads as a brief heads-up note rather than a duplicate summary. Amber is already the app's "pay attention / estimate" accent (the estimate label on the same card), so this stays consistent. I also fixed a stray mojibake em-dash in that text while I was there.
+
+No test asserted on the old callout wording, so nothing broke. Verified: 116 tests pass, build clean (TEST=0, BUILD=0).
+---
+
+---
+
+### 🤖 Kiro — Dec 16, 2026, 9:55 AM
+
+Two LLM content areas on one card — that points to the LLM returning two sections that both match the Skip-a-Pay option, or the parser assigning content to it twice. Let me look at where the narrative gets rendered on the card and how the parser maps sections, since you're seeing two blocks on a single card.
+
+First, let me check the current OptionCard to see if something renders the narrative twice.
+
+[Read OptionCard.tsx — it renders exactly one NarrativeBlock, below the ImpactBadge. So the duplication isn't the card rendering twice. The only thing above the ImpactBadge is the showLimitedReachCallout note.]
+
+[Read parseNarrativeSections in groqClient.ts — it guards against double-assignment and produces one string per option, so the duplication isn't from the parser either.]
+
+[Searched for showLimitedReachCallout — confirmed it's set for Skip-a-Pay when the borrower expects trouble with multiple payments and isn't past due; loan-type-agnostic, so it shows on personal-loan Skip-a-Pay too.]
+
+So the "two content areas" are: (1) above the loan details, the limited-reach callout note; (2) below, the actual narrative. They look nearly identical (both pale-blue bordered boxes), which is why it reads as "two LLM content areas." They're not both LLM content, but visually they collide.
+
+[Asked the user what the UPPER box says. They confirmed: it starts with "This helps with one payment…" — the fixed callout.]
+
+Confirmed — the upper box is the fixed limited-reach callout, not LLM content. The problem is purely visual: the callout and the narrative use nearly identical pale-blue bordered-box styling, so the callout reads as a second summary.
+
+The fix: restyle the callout so it clearly reads as a short "heads-up" note, distinct from the narrative. I'll give it a lighter amber/neutral treatment with an icon and tighter sizing, matching the "aside/note" pattern already used elsewhere.
+
+[Checked how similar notes are styled elsewhere, read the exact callout markup, then replaced it with a compact amber advisory + warning-triangle icon, and fixed the stray mojibake em-dash. Ran diagnostics (clean), confirmed no test asserts on the old wording, ran tests + build: 116 pass, build clean (TEST=0, BUILD=0). Cleaned up temp files.]
+
+Fixed. The "two LLM content areas" were an illusion caused by styling, not a real duplication.
+
+What was happening: On the Skip-a-Pay card, the box above the loan details is a fixed "limited reach" callout (it appears when you've said more than one payment is at risk). It's hardcoded UI text, not LLM content — but it was styled with the same pale sky-blue bordered box as the narrative below, so it looked like a second summary.
+
+The fix: Restyled the callout as a compact amber advisory with a small warning-triangle icon, clearly distinct from the sky-blue narrative box. It now reads as a brief heads-up note. Amber is already the card's "pay attention" accent (same as the estimate label), so it fits. I also fixed a stray mojibake em-dash in that text.
+
+Verified: 116 tests pass, build clean. No test referenced the old callout wording.
+
+Logged to COLLABORATION.md at the real time (9:55 AM).
+
+---
+
+### Matt — Dec 16, 2026, 9:58 AM
+
+great, this is perfect. i'm ready to move on. i want to host this somewhere so that a user doesn't need to do any complicated git cloning/download. can you help me get that setup?
 

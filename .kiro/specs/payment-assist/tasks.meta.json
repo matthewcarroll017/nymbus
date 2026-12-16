@@ -1,0 +1,521 @@
+{
+  "pbtResults": {
+    "3.4 Write property test for positive interest impact": {
+      "status": "passed",
+      "lastRunTimestamp": 1797436215544
+    }
+  },
+  "executionHistory": {
+    "1.1 Verify Node.js and create the Vite project": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433332304
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433423679
+      }
+    ],
+    "1.2 Configure Tailwind, Vitest, and environment files": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433436254
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433502419
+      }
+    ],
+    "1. Scaffold the project and tooling": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433502487
+      }
+    ],
+    "2.1 Create domain types": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433521319
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433556856
+      }
+    ],
+    "2.2 Implement the eligibility configuration module": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433565277
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433621161
+      }
+    ],
+    "2.3 Implement formatting utilities": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433574350
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433624071
+      }
+    ],
+    "2.4 Implement input validation rules": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433584559
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433626858
+      }
+    ],
+    "3.1 Implement calculator functions": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433643464
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433754778
+      }
+    ],
+    "6.1 Implement AppContext and reducer": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433654782
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433757662
+      }
+    ],
+    "6.2 Implement localStorage persistence with tests": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433663186
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433761330
+      }
+    ],
+    "7.1 Implement prompt builder, response parser, and API call": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433678353
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433764359
+      }
+    ],
+    "2.5 Write unit tests for validation and formatting": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433689985
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433751897
+      }
+    ],
+    "2. Define domain types, configuration, and shared utilities": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433751957
+      }
+    ],
+    "4.1 Implement `evaluateEligibility`": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433786569
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433809669
+      }
+    ],
+    "3.2 Write unit tests with known-good fixtures": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433827235
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433957342
+      }
+    ],
+    "7.2 Write unit tests with a mocked fetch": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433841020
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433967983
+      }
+    ],
+    "6.3 Implement route guard and page title hook with tests": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433852711
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433964923
+      }
+    ],
+    "8.1 Build shared components": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433864619
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433970925
+      }
+    ],
+    "3.3 Write property test for fee waiver consistency": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433873883
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433961893
+      }
+    ],
+    "3. Build the financial calculator": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433957432
+      }
+    ],
+    "6. Build application state and persistence": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433964990
+      }
+    ],
+    "7. Build the Groq client": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433968030
+      }
+    ],
+    "4.2 Write unit tests for boundary and ranking cases": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797433994374
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434072121
+      }
+    ],
+    "8.2 Build layout, router, and welcome page": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434012479
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434075546
+      }
+    ],
+    "4. Build the eligibility engine": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434072170
+      }
+    ],
+    "8. Build the application shell and shared components": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434075603
+      }
+    ],
+    "9.1 Build step components": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434105327
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434178154
+      }
+    ],
+    "5. Checkpoint: calculator and engine": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434208826
+      }
+    ],
+    "9.2 Build `QuestionnairePage` orchestrator": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434237667
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434298538
+      }
+    ],
+    "10.1 Build results components": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434320786
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434655754
+      }
+    ],
+    "9.3 Write component smoke tests for the questionnaire": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434335476
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434652833
+      }
+    ],
+    "9. Build the questionnaire": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434652893
+      }
+    ],
+    "10.2 Build `ResultsPage` with Groq integration": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434680315
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434800690
+      }
+    ],
+    "10.3 Build `OptionDetailPage` with progressive disclosure": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434698418
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434803773
+      }
+    ],
+    "12.1 Build `SubmitPage` and `ConfirmationPage`": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434823804
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435068998
+      }
+    ],
+    "12.2 Build `PendingRequestsPage`": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434932064
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435071949
+      }
+    ],
+    "10.4 Write component tests for results and progressive disclosure": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797434952622
+      },
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435065978
+      }
+    ],
+    "10. Build results and progressive disclosure": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435066047
+      }
+    ],
+    "12.3 Write tests for submission and persistence": [
+      {
+        "executionId": "2a0b0d2b-833d-4bad-8896-a18a382ef55d",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435094695
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435396425
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435570529
+      }
+    ],
+    "12. Build the submission flow": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435570580
+      }
+    ],
+    "11. Checkpoint: questionnaire and results": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435573837
+      }
+    ],
+    "13.1 Apply accessibility requirements across pages": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435595159
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435828079
+      }
+    ],
+    "13.2 Review all copy for tone": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797435845752
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436017117
+      }
+    ],
+    "13.3 Verify responsive layout": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436035890
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436141011
+      }
+    ],
+    "13. Accessibility, content, and responsive polish": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436141064
+      }
+    ],
+    "14. Final checkpoint": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436165003
+      }
+    ],
+    "3.4 Write property test for positive interest impact": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436174504
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436236035
+      }
+    ],
+    "3.5 Write property test for payoff date monotonicity": [
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436247576
+      },
+      {
+        "executionId": "01d29849-8882-46ae-be98-7eaaca97745f",
+        "chatSessionId": "sess_24626b54-f32c-4f7e-9bb9-eddaf53e1886",
+        "timestamp": 1797436311883
+      }
+    ]
+  }
+}
