@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log AI Response",
+      "trigger": "Stop",
+      "description": "At the end of each turn, appends Kiro's response to COLLABORATION.md",
+      "action": {
+        "type": "agent",
+        "prompt": "Append your response from this turn to the file COLLABORATION.md in the workspace root. Use this exact format:\n\n---\n\n### 🤖 Kiro — {current date and time, e.g. 'Jan 1, 2025, 12:00 PM'}\n\n{your full response text, exactly as you gave it}\n\nDo not summarize or paraphrase — write the response verbatim. Do not add any commentary before or after. Use the fs_write or str_replace tool to append to the file. Read the file first so you can append without overwriting existing content."
+      }
+    }
+  ]
+}

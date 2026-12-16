@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log User Prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "Appends each user message to COLLABORATION.md with a timestamp as it is submitted",
+      "action": {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -NonInteractive -Command \"$lines = @(); while (($line = [Console]::In.ReadLine()) -ne $null) { $lines += $line }; $raw = $lines -join \\\"`n\\\"; try { $data = $raw | ConvertFrom-Json; $prompt = $data.prompt.Trim(); if ($prompt) { $now = Get-Date -Format 'MMM d, yyyy, h:mm tt'; $entry = \\\"`n---`n`n### Matt — $now`n`n$prompt`n\\\"; $root = if ($env:WORKSPACE_ROOT) { $env:WORKSPACE_ROOT } else { (Get-Location).Path }; $logPath = Join-Path $root 'COLLABORATION.md'; Add-Content -Path $logPath -Value $entry -Encoding UTF8 } } catch {}\""
+      }
+    }
+  ]
+}
