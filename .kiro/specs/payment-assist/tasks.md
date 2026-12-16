@@ -171,7 +171,7 @@ Implementation language: TypeScript (React 18 + Vite, Tailwind CSS, Vitest, Reac
     - Check every screen from 375px to 1440px with no horizontal scroll or clipped controls
     - _Requirements: 8.1_
 
-- [-] 14. Final checkpoint
+- [x] 14. Final checkpoint
   - Run `npm run test` and `npm run build`; add the Groq key to `.env` yourself, run the manual verification list from design.md, and update `README.md` with setup and run instructions. Ask the user if questions arise.
 
 ## Notes
