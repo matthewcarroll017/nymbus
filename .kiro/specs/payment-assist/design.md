@@ -6,6 +6,8 @@ Payment Assist is a client-side React application. All business logic — eligib
 
 This architecture keeps the build simple and fast, eliminates backend infrastructure, and makes the demo fully portable (runs locally with `npm run dev`, deployable as a static site). The integration points that would exist in a production deployment — core banking API for loan data pre-population and transaction submission — are explicitly stubbed and documented so the architecture can support them without redesign.
 
+**Project location:** The application lives in a subfolder, `payment-assist-app/`, inside the workspace root — alongside `COLLABORATION.md`, `README.md`, and `.kiro/`. All `src/` paths below are relative to `payment-assist-app/`, and the `.env` file is created inside that subfolder, not the workspace root.
+
 ### Key Decisions
 
 | Decision | Choice | Rationale |
@@ -17,6 +19,12 @@ This architecture keeps the build simple and fast, eliminates backend infrastruc
 | Persistence | localStorage JSON | Simple, no backend, survives page reload, sufficient for demo |
 | Routing | React Router v6 | Enables distinct URLs per screen; supports browser back/forward |
 | No backend | Client-side only | Eliminates infrastructure complexity; all calculations are pure functions |
+
+### Known Limitation: API Key Exposure
+
+`VITE_GROQ_API_KEY` is a Vite public environment variable and is compiled into the client-side JavaScript bundle. In a browser DevTools inspection, the key is visible. This is acceptable for a demo but must not ship to production as-is.
+
+**Production remediation:** Route Groq API calls through a thin server-side proxy (e.g. a Cloudflare Worker, Vercel Edge Function, or Express endpoint). The proxy holds the key server-side, the client calls the proxy, and the key is never exposed to the browser. The `groqClient.ts` module's fetch URL is the only thing that changes — the rest of the architecture is unaffected.
 
 ---
 
@@ -69,6 +77,7 @@ interface SituationContext {
   skipPayUsedCount: number;  // in past 12 months
   paymentsAtRisk: 'one' | 'two-to-three' | 'four-or-more';
   hasOtherLoans: boolean;
+  deferralMonths?: 2 | 3;    // collected via progressive disclosure when deferral is selected
 }
 
 interface AppState {
@@ -125,13 +134,15 @@ src/
 │   │   ├── ProgressBar.tsx
 │   │   ├── BackButton.tsx
 │   │   ├── RestartButton.tsx
-│   │   └── LoadingSpinner.tsx
+│   │   ├── LoadingSpinner.tsx
+│   │   └── RequireState.tsx       # Route guard: redirects to / if required state is null
 │   └── layout/
 │       ├── AppShell.tsx
 │       └── NavBar.tsx
 └── utils/
-    ├── formatting.ts          # Currency, date formatting (Req 4.6)
-    └── localStorage.ts        # Read/write pending requests
+    ├── formatting.ts              # Currency, date formatting (Req 4.6)
+    ├── localStorage.ts            # Read/write pending requests
+    └── usePageTitle.ts            # document.title hook for each page
 ```
 
 **_Validates: Requirements 1, 2, 6, 7, 8, 10_**
@@ -226,6 +237,26 @@ interface RankedOption {
 
 Pure functions, one per option type. All take `LoanContext` as input and return a `FinancialImpact` object.
 
+### Payoff Date Helper
+
+```typescript
+// Used by all calculator functions that extend the loan term
+function calcPayoffDate(loan: LoanContext): Date {
+  const today = new Date();
+  const payoffDate = new Date(today);
+  payoffDate.setMonth(payoffDate.getMonth() + loan.remainingPayments);
+  return payoffDate;
+}
+
+function addMonths(date: Date, months: number): Date {
+  const result = new Date(date);
+  result.setMonth(result.getMonth() + months);
+  return result;
+}
+```
+
+**Month-rollover note:** JavaScript's `setMonth()` rolls over at month boundaries — adding 1 month to January 31 produces March 3 (or March 2 in a leap year), not February 28. For payoff date display purposes this is acceptable and consistent, but unit tests must assert the exact behavior for month-end dates so the display is predictable. The displayed output is formatted as month and year only (e.g. "March 2028"), which eliminates the day-level ambiguity from the user-facing output.
+
 ### Skip-a-Pay Impact
 
 ```typescript
@@ -279,16 +310,42 @@ function calcRefinanceEstimate(loan: LoanContext): FinancialImpact {
 function calcCashOutRefi(loan: LoanContext): FinancialImpact {
   const availableEquity = loan.vehicleValue! - loan.balance;
   const ltv = loan.balance / loan.vehicleValue!;
-  // Estimated new payment on current balance + available equity at same rate + 12 months
+  // New loan amount = remaining balance + full available equity (borrower receives equity as cash)
+  const newLoanAmount = loan.balance + availableEquity;
   const newTermMonths = loan.remainingPayments + 12;
   const monthlyRate = loan.annualRate / 12;
-  const newPayment = (loan.balance * monthlyRate) /
+  const newPayment = (newLoanAmount * monthlyRate) /
     (1 - Math.pow(1 + monthlyRate, -newTermMonths));
   return { availableEquity, estimatedNewPayment: newPayment, ltv, isEstimate: true };
 }
 ```
 
+Note: The new loan amount includes the full available equity. In practice underwriting may approve a lesser amount; the display is labeled as an estimate pending underwriting review.
+
 **_Validates: Requirements 4.1–4.5_**
+
+---
+
+## Input Validation Rules
+
+All numeric inputs are validated before the questionnaire advances. The following minimum and maximum constraints apply and must be enforced with inline error messages:
+
+| Field | Minimum | Maximum | Error on invalid |
+|-------|---------|---------|-----------------|
+| `balance` | $1 | $10,000,000 | "Please enter a valid loan balance greater than $0" |
+| `annualRate` | 0.001 (0.1%) | 1.0 (100%) | "Please enter a valid interest rate between 0.1% and 100%" |
+| `monthlyPayment` | $1 | $100,000 | "Please enter a valid monthly payment amount" |
+| `remainingPayments` | 1 | 600 | "Please enter a number of remaining payments between 1 and 600" |
+| `originalTermMonths` | 1 | 600 | "Please enter a valid loan term" |
+| `vehicleValue` (auto only) | `balance + $1` | $10,000,000 | "Vehicle value must be greater than your remaining balance for equity calculation" |
+
+**Key constraint:** `vehicleValue` must be strictly greater than `balance`. If `vehicleValue ≤ balance`, LTV ≥ 1.0 and equity is zero or negative — Cash-Out Refinance is ineligible and the vehicle value field should show an explanatory message rather than a generic error.
+
+**Zero-value guard:** `balance = 0` and `annualRate = 0` produce $0 interest impact for all options, making the results meaningless. Both fields enforce a minimum of above zero.
+
+**`remainingPayments = 0` guard:** Payoff date would be today or in the past. This input must be rejected with the minimum constraint above.
+
+**_Validates: Requirements 1.3_**
 
 ---
 
@@ -321,26 +378,32 @@ ${i + 1}. ${formatOptionName(opt.type)}
    ${opt.showLimitedReachCallout ? '- Note: This option only addresses one payment.' : ''}
 `).join('')}
 
-For each option, write 2–3 sentences explaining:
-1. What it means in plain language
-2. Why it's being suggested for this borrower's situation
-3. What they should expect next if they choose it
+Respond with one labeled section per option, in the format "## <option name>" followed by exactly 1-2 sentences. Each section should explain what the option means in plain language and why it's being suggested for this borrower's situation. Do not restate what they should expect next — that is shown separately in the interface. Keep each section tight; a borrower who is stressed will skim, not read, so every sentence must earn its place.
 
-If the borrower has other loans of concern, acknowledge their broader situation briefly and naturally — do not suggest they restart this tool.
+If the borrower has other loans of concern, acknowledge their broader situation briefly and naturally in the first section only — do not suggest they restart this tool.
 
-If the borrower is already past due, lead with empathy before presenting options.
+If the borrower is already past due, lead with empathy in the first section before presenting options.
 ${state.situation.paymentsAtRisk !== 'one' ? 
   'Note that the borrower expects to have difficulty with multiple payments — the narrative should reflect this reality honestly.' : ''}
 `.trim();
 }
 ```
 
+**Parsing:** `fetchNarrative` splits the response on `## ` headers and maps each section to its corresponding `RankedOption` by matching the option name, producing a `Record<OptionType, string>` rather than one block of text. If parsing fails to find a matching section for an option (e.g. the model didn't follow the format), that option simply renders without narrative text while others still show theirs — a partial-success path rather than an all-or-nothing failure.
+
 ### API Call
 
 ```typescript
-async function fetchNarrative(prompt: string): Promise<NarrativeResult> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000); // Req 5.4: 10s timeout
+async function fetchNarrative(
+  prompt: string,
+  eligibleOptions: RankedOption[],
+  signal: AbortSignal
+): Promise<NarrativeResult> {
+  // Guard: if key is missing, return error immediately rather than sending a useless request
+  if (!import.meta.env.VITE_GROQ_API_KEY) {
+    console.warn('VITE_GROQ_API_KEY is not set. Narrative generation is unavailable.');
+    return { narratives: {}, status: 'error' };
+  }
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -351,20 +414,68 @@ async function fetchNarrative(prompt: string): Promise<NarrativeResult> {
       body: JSON.stringify({
         model: 'llama-3.1-8b-instant',
         messages: [{ role: 'user', content: prompt }],
-        max_tokens: 800,
-        temperature: 0.4,  // Low temperature for consistent, professional output
+        max_tokens: 500, // Lower cap now that output is 1-2 sentences per option, not 2-3
+        temperature: 0.4,
       }),
-      signal: controller.signal,
+      signal,  // AbortSignal passed in from the calling component's useEffect
     });
-    clearTimeout(timeout);
     if (!response.ok) throw new Error('API error');
     const data = await response.json();
-    return { text: data.choices[0].message.content, status: 'success' };
-  } catch {
-    clearTimeout(timeout);
-    return { text: null, status: 'error' };
+    // Defensive check: validate response shape before accessing nested properties
+    if (!data?.choices?.[0]?.message?.content) {
+      throw new Error('Unexpected response shape');
+    }
+    const narratives = parseNarrativeSections(data.choices[0].message.content, eligibleOptions);
+    return { narratives, status: 'success' };
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      // Component unmounted or timeout fired — not an error, just ignore
+      return { narratives: {}, status: 'error' };
+    }
+    return { narratives: {}, status: 'error' };
   }
 }
+
+// Splits the "## Option Name" formatted response into a map keyed by option type.
+// If a section is missing for a given option, that key is simply absent —
+// the UI renders that option without narrative text rather than failing entirely.
+function parseNarrativeSections(
+  text: string,
+  eligibleOptions: RankedOption[]
+): Partial<Record<RankedOption['type'], string>> {
+  const result: Partial<Record<RankedOption['type'], string>> = {};
+  const sections = text.split(/^##\s+/m).slice(1); // drop any preamble before the first header
+  for (const section of sections) {
+    const [headerLine, ...rest] = section.split('\n');
+    const match = eligibleOptions.find(
+      opt => formatOptionName(opt.type).toLowerCase() === headerLine.trim().toLowerCase()
+    );
+    if (match) {
+      result[match.type] = rest.join('\n').trim();
+    }
+  }
+  return result;
+}
+```
+
+**Calling pattern in `ResultsPage`:** The component creates an `AbortController`, passes its signal to `fetchNarrative`, and cancels in the `useEffect` cleanup. A separate `setTimeout` of 10 seconds also calls `controller.abort()` to enforce the timeout requirement.
+
+```typescript
+// ResultsPage.tsx — Groq fetch with cleanup
+useEffect(() => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  dispatch({ type: 'SET_GROQ_STATUS', payload: 'loading' });
+  fetchNarrative(buildPrompt(state), state.eligibleOptions!, controller.signal).then(result => {
+    clearTimeout(timeout);
+    dispatch({ type: 'SET_GROQ_NARRATIVE', payload: result });
+    dispatch({ type: 'SET_GROQ_STATUS', payload: result.status });
+  });
+  return () => {
+    clearTimeout(timeout);
+    controller.abort(); // Cancel if component unmounts before fetch completes
+  };
+}, []); // Runs once when results screen mounts
 ```
 
 **Error handling (Req 5.4, 5.5):** Any failure — network error, timeout, non-200 response — returns `status: 'error'`. The UI shows results without narrative and displays: "We weren't able to load the full summary right now. Your options and their details are shown below." No raw error message is ever exposed.
@@ -426,6 +537,85 @@ The `PendingRequestsPage` reads from localStorage on mount and renders a list of
 
 ---
 
+## Accessibility
+
+The application targets WCAG 2.2 AA compliance (the current published standard; WCAG 3.0 is in draft and not yet adopted).
+
+### Focus Management on Route Transitions
+
+React Router does not move focus on navigation. Each page component must move focus to its primary heading on mount:
+
+```typescript
+// Pattern used in every Page component
+const headingRef = useRef<HTMLHeadingElement>(null);
+useEffect(() => {
+  headingRef.current?.focus();
+}, []);
+// <h1 ref={headingRef} tabIndex={-1}>...</h1>
+```
+
+`tabIndex={-1}` makes the heading programmatically focusable without adding it to the tab order.
+
+### Form Validation Error Announcements
+
+Inline validation errors use `role="alert"` so they are announced immediately by screen readers when they appear:
+
+```tsx
+{error && <p role="alert" className="text-red-600 text-sm mt-1">{error}</p>}
+```
+
+### Input Hint Association
+
+Every "why we're asking this" hint text (Req 10.2) is associated with its input via `aria-describedby`:
+
+```tsx
+<label htmlFor="balance">Outstanding balance</label>
+<p id="balance-hint">This helps us calculate the exact cost of each option for your loan.</p>
+<input id="balance" aria-describedby="balance-hint" type="number" ... />
+```
+
+### Progress Bar ARIA
+
+```tsx
+<div
+  role="progressbar"
+  aria-valuenow={currentStep}
+  aria-valuemin={1}
+  aria-valuemax={totalSteps}
+  aria-label={`Step ${currentStep} of ${totalSteps}`}
+>
+  {/* visual bar */}
+</div>
+```
+
+### Loading State Announcement
+
+The Groq loading spinner uses an `aria-live` region (already in requirements 8.5):
+
+```tsx
+<div aria-live="polite" aria-atomic="true">
+  {groqStatus === 'loading' && <span>Reviewing your options, please wait…</span>}
+</div>
+```
+
+### Document Title Updates
+
+Each page sets `document.title` on mount for screen reader navigation and browser history clarity:
+
+```typescript
+// utils/usePageTitle.ts
+export function usePageTitle(title: string) {
+  useEffect(() => {
+    document.title = `${title} — Payment Assist`;
+    return () => { document.title = 'Payment Assist'; };
+  }, [title]);
+}
+```
+
+Used in every page component: `usePageTitle('Your Options')`, `usePageTitle('Submit Request')`, etc.
+
+---
+
 ## Routing
 
 ```typescript
@@ -433,12 +623,23 @@ The `PendingRequestsPage` reads from localStorage on mount and renders a list of
 <Routes>
   <Route path="/" element={<WelcomePage />} />
   <Route path="/questionnaire" element={<QuestionnairePage />} />
-  <Route path="/results" element={<ResultsPage />} />
-  <Route path="/results/:optionType" element={<OptionDetailPage />} />
-  <Route path="/submit" element={<SubmitPage />} />
-  <Route path="/confirmation" element={<ConfirmationPage />} />
+  <Route path="/results" element={<RequireState field="eligibleOptions"><ResultsPage /></RequireState>} />
+  <Route path="/results/:optionType" element={<RequireState field="eligibleOptions"><OptionDetailPage /></RequireState>} />
+  <Route path="/submit" element={<RequireState field="selectedOption"><SubmitPage /></RequireState>} />
+  <Route path="/confirmation" element={<RequireState field="selectedOption"><ConfirmationPage /></RequireState>} />
   <Route path="/pending" element={<PendingRequestsPage />} />
 </Routes>
+```
+
+**Route guards:** `RequireState` is a wrapper component that reads AppState and redirects to `/` if the required state field is null. This prevents crashes when a user navigates directly to a post-questionnaire URL with no session state.
+
+```typescript
+// components/shared/RequireState.tsx
+function RequireState({ field, children }: { field: keyof AppState; children: ReactNode }) {
+  const state = useAppState();
+  if (state[field] === null) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
 ```
 
 The `RestartButton` (available on all screens after Welcome) dispatches a `RESET` action to AppContext, clearing all state, then navigates to `/`.
@@ -503,14 +704,80 @@ Given the time constraint, testing is focused on the highest-value areas.
 - `QuestionnairePage` — verify step progression, back navigation, and that the vehicle value step is shown/hidden based on loan type.
 - `ResultsPage` — verify that options render, loading state appears, and the error notice shows when narrative is unavailable.
 
+### Eligibility Engine Boundary Test Cases
+
+The following boundary values must be explicitly tested to guard against off-by-one errors in comparison operators:
+
+| Test case | Input | Expected result |
+|-----------|-------|----------------|
+| Skip-a-Pay at max usage boundary | `skipPayUsedCount = 1` | Eligible |
+| Skip-a-Pay exceeds max usage | `skipPayUsedCount = 2` | Ineligible |
+| Deferral remaining payments — just eligible | `remainingPayments = 6`, deferral 3 months → 3 remaining | Eligible |
+| Deferral remaining payments — just ineligible | `remainingPayments = 5`, deferral 3 months → 2 remaining | Ineligible |
+| Cash-Out Refi LTV — just eligible | `balance = 7999`, `vehicleValue = 10000` → LTV = 0.7999 | Eligible |
+| Cash-Out Refi LTV — at threshold | `balance = 8000`, `vehicleValue = 10000` → LTV = 0.800 | Ineligible |
+| Loan age — just eligible | `originalTermMonths - remainingPayments = 6` months | Eligible |
+| Loan age — just ineligible | `originalTermMonths - remainingPayments = 5` months | Ineligible |
+| Multi-payment ranking | `paymentsAtRisk = 'four-or-more'` | Deferral rank 1, Hardship rank 2, Skip-a-Pay rank 3 with `showLimitedReachCallout = true` |
+| Past-due override | `isCurrentOnPayments = false` | Only Refinance, Cash-Out Refi, Hardship in results |
+
+### Financial Calculator Known-Good Test Cases
+
+The following inputs and expected outputs must be used as unit test fixtures:
+
+**Skip-a-Pay:**
+- Input: `balance = 12000`, `annualRate = 0.069`, `hasAutopay = false`
+- Expected: `additionalInterest = 69.00`, `fee = 25`, `termExtensionMonths = 1`
+
+**Skip-a-Pay with autopay:**
+- Input: same as above, `hasAutopay = true`
+- Expected: `fee = 0`
+
+**Payment Deferral (2 months):**
+- Input: `balance = 12000`, `annualRate = 0.069`, `hasAutopay = false`, `months = 2`
+- Expected: `additionalInterest = 138.00`, `fee = 50`, `termExtensionMonths = 2`
+
+**Payment Deferral (3 months) with autopay:**
+- Input: `balance = 12000`, `annualRate = 0.069`, `hasAutopay = true`, `months = 3`
+- Expected: `additionalInterest = 207.00`, `fee = 0`, `termExtensionMonths = 3`
+
+**Cash-Out Refi equity calculation:**
+- Input: `balance = 8000`, `vehicleValue = 12000`
+- Expected: `availableEquity = 4000`, `ltv = 0.667`
+
+### Progressive Disclosure Re-evaluation Test Cases
+
+| Test case | Setup | Action | Expected result |
+|-----------|-------|--------|----------------|
+| Skip-a-Pay becomes ineligible after disclosure | Borrower reaches results with `skipPayUsedCount` uncollected; skip-a-pay shown as pending | User answers `skipPayUsedCount = 2` via progressive disclosure | Skip-a-Pay removed from results; results list updates in place |
+| Skip-a-Pay remains eligible after disclosure | Same setup | User answers `skipPayUsedCount = 1` | Skip-a-Pay remains in results with full detail shown |
+| Deferral months collected | Deferral selected, `deferralMonths` uncollected | User selects 3 months | Financial impact recalculates with 3-month figures |
+
+### Route Guard Test Cases
+
+| Test case | Action | Expected result |
+|-----------|--------|----------------|
+| Direct navigation to results | Navigate to `/results` with no AppState | Redirect to `/` |
+| Direct navigation to submit | Navigate to `/submit` with no AppState | Redirect to `/` |
+| Direct navigation to confirmation | Navigate to `/confirmation` with no AppState | Redirect to `/` |
+
+### localStorage Edge Cases
+
+| Test case | Setup | Expected result |
+|-----------|-------|----------------|
+| Corrupt data in localStorage | Set `payment_assist_requests` to `"not valid json"` | `loadRequests()` returns `[]`, no crash |
+| Storage quota exceeded | Mock `localStorage.setItem` to throw `QuotaExceededError` | Confirmation screen still renders; no crash |
+| Multiple requests persist | Submit 3 requests across page reloads | All 3 appear in Pending Requests, sorted most recent first |
+
 **Manual verification:**
 - Full happy path: auto loan, good standing, one payment at risk → Skip-a-Pay ranked first with correct numbers
 - Multi-payment path: `paymentsAtRisk = 'four-or-more'` → Deferral ranked first with callout on Skip-a-Pay
 - Past-due path: → Hardship only, correct copy tone
 - Groq failure: disconnect network → results show without narrative, notice displayed
 - Persistence: submit request, reload page → request appears in Pending Requests
+- Input validation: enter `balance = 0` → inline error; enter `vehicleValue < balance` → explanatory message
 
-**_Validates: Requirements 1.3, 3, 4, 5.4, 7_**
+**_Validates: Requirements 1.3, 3, 4, 5.4, 6, 7_**
 
 ---
 
@@ -541,7 +808,12 @@ export function calcCashOutRefi(loan: LoanContext): FinancialImpact
 
 ```typescript
 // src/engine/groqClient.ts
-export async function fetchNarrative(state: AppState): Promise<NarrativeResult>
+export function buildPrompt(state: AppState): string
+export async function fetchNarrative(
+  prompt: string,
+  eligibleOptions: RankedOption[],
+  signal: AbortSignal
+): Promise<NarrativeResult>
 ```
 
 ### localStorage Utility Interface
@@ -562,6 +834,7 @@ export function useAppDispatch(): Dispatch<AppAction>
 type AppAction =
   | { type: 'SET_LOAN_CONTEXT'; payload: LoanContext }
   | { type: 'SET_SITUATION_CONTEXT'; payload: SituationContext }
+  | { type: 'SET_DEFERRAL_MONTHS'; payload: 2 | 3 }
   | { type: 'SET_ELIGIBLE_OPTIONS'; payload: RankedOption[] }
   | { type: 'SET_GROQ_NARRATIVE'; payload: NarrativeResult }
   | { type: 'SET_GROQ_STATUS'; payload: 'idle' | 'loading' | 'success' | 'error' }
@@ -593,6 +866,7 @@ interface SituationContext {
   skipPayUsedCount: number;
   paymentsAtRisk: 'one' | 'two-to-three' | 'four-or-more';
   hasOtherLoans: boolean;
+  deferralMonths?: 2 | 3; // collected via progressive disclosure
 }
 
 // Output of the eligibility engine
@@ -604,28 +878,24 @@ interface RankedOption {
   isFeeWaived: boolean;
 }
 
-// Output of the financial calculator
-interface FinancialImpact {
-  additionalInterest?: number;
-  fee?: number;
-  newPayoffDate?: Date;
-  termExtensionMonths?: number;
-  estimatedNewPayment?: number;
-  availableEquity?: number;
-  ltv?: number;
-  isEstimate?: boolean;
-}
+// Output of the financial calculator — discriminated union per option type
+type FinancialImpact =
+  | { type: 'skip-a-pay'; additionalInterest: number; fee: number; newPayoffDate: Date; termExtensionMonths: 1 }
+  | { type: 'deferral'; additionalInterest: number; fee: number; newPayoffDate: Date; termExtensionMonths: 2 | 3 }
+  | { type: 'refinance'; estimatedNewPayment: number; isEstimate: true }
+  | { type: 'cash-out-refi'; estimatedNewPayment: number; availableEquity: number; ltv: number; isEstimate: true }
+  | { type: 'hardship' }
 
-// LLM narrative result
+// LLM narrative result — one narrative per option, keyed by option type
 interface NarrativeResult {
-  text: string | null;
+  narratives: Partial<Record<RankedOption['type'], string>>;
   status: 'success' | 'error';
 }
 
 // Persisted submission record
 interface SubmittedRequest {
-  id: string;
-  submittedAt: string;
+  id: string;               // Generated via crypto.randomUUID() at submission time
+  submittedAt: string;      // ISO 8601 timestamp
   selectedOption: RankedOption['type'];
   loanType: 'auto' | 'personal';
   borrowerName: string;
@@ -658,11 +928,11 @@ interface EligibilityConfig {
 ## Environment Setup
 
 ```
-# .env (not committed to git)
+# payment-assist-app/.env (not committed to git)
 VITE_GROQ_API_KEY=your_key_here
 ```
 
-A `.env.example` file is committed to the repository documenting the required variable. The `.gitignore` includes `.env`.
+A `.env.example` file is committed to the repository inside `payment-assist-app/` documenting the required variable. The `.gitignore` includes `.env`.
 
 ---
 
