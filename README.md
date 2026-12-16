@@ -4,6 +4,7 @@
 
 **Live demo:** https://nymbus-rho.vercel.app
 
+For details on how AI was used, please see COLLABORATION.md for a detailed log of my prompts with Kiro. Claude was also used during discovery and collaborated on what problem to focus on.
 ---
 
 ## 1. What I built and why
