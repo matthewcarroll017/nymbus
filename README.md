@@ -2,7 +2,7 @@
 
 > Nymbus take-home assignment — a small fintech tool, "I can't make my payment," that helps a borrower figure out what options they have for an upcoming missed payment.
 
-**Live demo:** <!-- TODO: paste your Vercel URL here once deployed, e.g. https://nymbus-xxxx.vercel.app -->
+**Live demo:** https://nymbus-rho.vercel.app
 
 ---
 
@@ -125,18 +125,18 @@ Run from `payment-assist-app/`:
 
 ```
 payment-assist-app/src/
-├── engine/       Eligibility engine, financial calculator, Groq client (+ tests)
-├── pages/        Route-level pages: welcome, questionnaire, results, option detail, submit, confirmation, pending requests
-├── components/   UI building blocks
-│   ├── layout/         App shell and navigation bar
-│   ├── questionnaire/  Questionnaire step components and form fields
-│   ├── results/        Option cards, impact badges, narrative block
-│   └── shared/         Progress bar, spinner, back/restart buttons, route guard
-├── context/      App-wide state (AppContext)
-├── config/       Eligibility rules and thresholds
-├── utils/        Shared helper functions
-├── test/         Test setup
-└── types.ts      Shared TypeScript types
+â”œâ”€â”€ engine/       Eligibility engine, financial calculator, Groq client (+ tests)
+â”œâ”€â”€ pages/        Route-level pages: welcome, questionnaire, results, option detail, submit, confirmation, pending requests
+â”œâ”€â”€ components/   UI building blocks
+â”‚   â”œâ”€â”€ layout/         App shell and navigation bar
+â”‚   â”œâ”€â”€ questionnaire/  Questionnaire step components and form fields
+â”‚   â”œâ”€â”€ results/        Option cards, impact badges, narrative block
+â”‚   â””â”€â”€ shared/         Progress bar, spinner, back/restart buttons, route guard
+â”œâ”€â”€ context/      App-wide state (AppContext)
+â”œâ”€â”€ config/       Eligibility rules and thresholds
+â”œâ”€â”€ utils/        Shared helper functions
+â”œâ”€â”€ test/         Test setup
+â””â”€â”€ types.ts      Shared TypeScript types
 ```
 
 ## Architecture notes
